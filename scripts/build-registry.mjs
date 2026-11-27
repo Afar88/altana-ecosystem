@@ -23,7 +23,9 @@ export const PUBLIC_FIELDS = [
   "description",
   "altanaUse",
   "who",
+  "whoOther",
   "how",
+  "howOther",
   "chains",
   "status",
   "website",
@@ -48,8 +50,10 @@ export function publicEntry(entry) {
 
 /** Featured first, then mainnet before testnet, then by name. */
 export function compareEntries(a, b) {
+  const rank = (entry) => (entry.featured ? (entry.featuredOrder ?? 100) : 100);
   return (
     Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+    rank(a) - rank(b) ||
     Number(b.status === "mainnet") - Number(a.status === "mainnet") ||
     a.name.localeCompare(b.name, "en", { sensitivity: "base" })
   );
@@ -69,7 +73,8 @@ export function buildRegistry({ entries, taxonomy }) {
       "Generated from entries/ by scripts/build-registry.mjs. Edit the entry files, never this one.",
     version: 1,
     taxonomy: publicTaxonomy,
-    entries: entries.map(publicEntry).sort(compareEntries),
+    // Example entries are templates to copy from. They stay in entries/ and never reach the site.
+    entries: entries.filter((entry) => entry.example !== true).sort(compareEntries).map(publicEntry),
   };
 }
 

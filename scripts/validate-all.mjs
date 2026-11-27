@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT, readEntryFiles, readLogo, readTaxonomy } from "./lib/files.mjs";
-import { COVER_PATTERN, SLUG_PATTERN, validateEntry } from "./lib/validate.mjs";
+import { COVER_PATTERN, LOGO_PICTURE_PATTERN, SLUG_PATTERN, validateEntry } from "./lib/validate.mjs";
 
 /** Covers come from maintainers, so this only guards against mistakes. */
 export const COVER_MAX_BYTES = 1024 * 1024;
@@ -27,6 +27,26 @@ const COVER_MAGIC = {
  * @param {string} cover  e.g. covers/lumen-labs.png
  * @param {string} root
  */
+/** A picture logo stays small: it shows at 72 pixels at most. */
+export const LOGO_PICTURE_MAX_BYTES = 200 * 1024;
+
+/**
+ * Problems with a picture logo on disk: missing, too large, or not the image
+ * its name says.
+ * @param {string} logo  e.g. logos/lumen-labs.png
+ */
+export function checkLogoPicture(logo, root = ROOT) {
+  const match = LOGO_PICTURE_PATTERN.exec(logo);
+  if (!match) return [];
+  const file = path.join(root, logo);
+  if (!fs.existsSync(file)) return [{ field: "logo", message: `${logo} is missing.`, fix: "Add the picture, or point logo at an SVG." }];
+  const bytes = fs.readFileSync(file);
+  const problems = [];
+  if (bytes.length > LOGO_PICTURE_MAX_BYTES) problems.push({ field: "logo", message: `${logo} is ${Math.ceil(bytes.length / 1024)} KB.`, fix: "Keep it at 200 KB or less." });
+  if (!COVER_MAGIC[match[2]](bytes)) problems.push({ field: "logo", message: `${logo} is not a ${match[2]} image.`, fix: "Save it in the format its name ends with." });
+  return problems;
+}
+
 export function checkCoverFile(cover, root = ROOT) {
   const match = COVER_PATTERN.exec(cover);
   if (!match) return [];
@@ -55,12 +75,19 @@ export function validateAll(root = ROOT) {
     const logoSvg = slug ? readLogo(slug, root) : null;
     const problems = validateEntry({ entry, file, taxonomy, others, logoSvg });
     if (typeof entry?.cover === "string") problems.push(...checkCoverFile(entry.cover, root));
+    if (typeof entry?.logo === "string" && LOGO_PICTURE_PATTERN.test(entry.logo)) problems.push(...checkLogoPicture(entry.logo, root));
     return { file, problems };
   });
 
   // A logo with no entry is never shown and only adds weight.
   const slugs = new Set(others.map((o) => o.entry?.slug));
   const logosDir = path.join(root, "logos");
+  const pictureLogos = new Set(others.map((o) => o.entry?.logo).filter((logo) => typeof logo === "string" && LOGO_PICTURE_PATTERN.test(logo)));
+  for (const name of fs.existsSync(logosDir) ? fs.readdirSync(logosDir) : []) {
+    if (LOGO_PICTURE_PATTERN.test(`logos/${name}`) && !pictureLogos.has(`logos/${name}`)) {
+      results.push({ file: `logos/${name}`, problems: [{ field: null, message: `logos/${name} has no entry.`, fix: "Remove it, or set logo in the entry it belongs to." }] });
+    }
+  }
   const logos = fs.existsSync(logosDir) ? fs.readdirSync(logosDir).filter((name) => name.endsWith(".svg")) : [];
   for (const name of logos) {
     if (!slugs.has(name.replace(/\.svg$/, ""))) {

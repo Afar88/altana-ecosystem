@@ -20,7 +20,7 @@ import { createBuzzNotifier } from "./lib/buzz.mjs";
 import { checkEntry, worstOutcome } from "./lib/check.mjs";
 import { readEntryFiles, readTaxonomy } from "./lib/files.mjs";
 import { createGitHub } from "./lib/github.mjs";
-import { CONTACT, MAX_ATTEMPTS, parseMarker, renderLimitComment, renderReport } from "./lib/report.mjs";
+import { MAX_ATTEMPTS, contactLink, parseMarker, renderLimitComment, renderReport } from "./lib/report.mjs";
 import { code, isMaintainer, sameLogin } from "./lib/util.mjs";
 import { LIMITS } from "./lib/validate.mjs";
 
@@ -100,7 +100,7 @@ export function planPullRequest({ files, author, isMaintainer: maintainer, baseE
     const logo = LOGO_PATH.exec(filename);
     if (file.status === "removed") {
       if (entry) removedEntries.add(filename);
-      if (!maintainer) add(`This pull request deletes ${code(filename)}.`, `Only the Altana team can remove a listing. Write to ${CONTACT} to remove yours.`);
+      if (!maintainer) add(`This pull request deletes ${code(filename)}.`, `Only the Altana team can remove a listing. ${contactLink("Contact the Altana team")} to remove yours.`);
       continue;
     }
     if (entry) {
@@ -136,7 +136,7 @@ export function planPullRequest({ files, author, isMaintainer: maintainer, baseE
             typeof owner === "string" ? `${code(slug)} is already listed, and only ${code(owner)} can change it.` : `${code(slug)} is already listed, and only the Altana team can change it.`,
             typeof owner === "string"
               ? `Open the pull request from the ${code(owner)} account, or pick another slug for a new listing.`
-              : `Write to ${CONTACT} to change it, or pick another slug for a new listing.`,
+              : `${contactLink("Contact the Altana team")} to change it, or pick another slug for a new listing.`,
           );
           checkEntries = false;
         }
@@ -231,7 +231,7 @@ export async function runPullRequestCheck({ gh, prNumber, taxonomy, baseEntries,
       await gh.addLabels(prNumber, [LABELS.used.name]);
       await gh.removeLabel(prNumber, LABELS.ready.name);
       await gh.closePull(prNumber);
-      await gh.setStatus(headSha, "failure", "No attempts left. Write to founders@altana.network.");
+      await gh.setStatus(headSha, "failure", "No attempts left. Contact the Altana team at altana.network/ecosystem.");
       log(`${author} has no attempts left. Closed #${prNumber}.`);
       return { outcome: "limit", body };
     }

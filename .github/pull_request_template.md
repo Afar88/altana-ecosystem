@@ -14,4 +14,4 @@ Website:
 - [ ] `description` and `altanaUse` are one plain line each, with no dashes and no hyphenated words.
 - [ ] I ran `npm run check -- entries/<slug>.json --author <my username>` and it passed.
 
-The checks run on every push to this pull request. Each GitHub account gets three failed attempts. Questions go to founders@altana.network.
+The checks run on every push to this pull request. Each GitHub account gets three failed attempts. Questions? [Contact the Altana team](https://altana.network/ecosystem#contact).

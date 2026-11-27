@@ -16,11 +16,16 @@ export const LIMITS = Object.freeze({
   altanaUse: { min: 10, max: 160 },
   keywords: { maxItems: 10, min: 2, max: 32 },
   notes: { max: 1000 },
+  other: { min: 3, max: 40 },
   proofs: { min: 1, max: 6 },
   logoBytes: 100 * 1024,
 });
 
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/** The id of the Other choice in who and how. Its text goes in whoOther or howOther. */
+export const OTHER = "other";
+/** Words, digits, spaces and a little punctuation: no @, links, markup or line breaks. */
+export const OTHER_TEXT_PATTERN = /^[\p{L}\p{N} &,.'+/()]+$/u;
 export const X_PATTERN = /^[A-Za-z0-9_]{1,15}$/;
 export const GITHUB_LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 export const APP_CODE_PATTERN = /^[a-z0-9_]{1,32}$/;
@@ -30,10 +35,13 @@ export const NETWORKS = Object.freeze(["mainnet", "testnet"]);
 export const DOMAIN_METHODS = Object.freeze(["dns", "file", "github-org"]);
 
 /** Fields only a maintainer may set, in a pull request a maintainer opens. */
-export const MAINTAINER_ONLY_FIELDS = Object.freeze(["featured", "caseStudy", "cover", "example", "verification.vouchedBy"]);
+export const MAINTAINER_ONLY_FIELDS = Object.freeze(["featured", "featuredOrder", "caseStudy", "cover", "example", "verification.vouchedBy"]);
 
 /** A featured team's own graphic, as a raster image next to its logo. */
 export const COVER_PATTERN = /^covers\/([a-z0-9]+(?:-[a-z0-9]+)*)\.(png|jpg|webp)$/;
+
+/** A logo as a picture, for a team that has no SVG. Only the Altana team sets one. */
+export const LOGO_PICTURE_PATTERN = /^logos\/([a-z0-9]+(?:-[a-z0-9]+)*)\.(png|jpg|webp)$/;
 
 export const TOP_LEVEL_FIELDS = Object.freeze([
   "$schema",
@@ -42,7 +50,9 @@ export const TOP_LEVEL_FIELDS = Object.freeze([
   "description",
   "altanaUse",
   "who",
+  "whoOther",
   "how",
+  "howOther",
   "chains",
   "status",
   "website",
@@ -53,6 +63,7 @@ export const TOP_LEVEL_FIELDS = Object.freeze([
   "cover",
   "keywords",
   "featured",
+  "featuredOrder",
   "caseStudy",
   "example",
   "notes",
@@ -249,6 +260,24 @@ export function validateEntry({ entry, file, taxonomy, others = [], author = nul
     add("who", `${code(e.who)} is not a known category.`, `Use one of: ${listOf(ids(taxonomy?.who))}.`);
   }
 
+  // Other, with its text: required with the choice, and only with it.
+  const checkOther = (field, chosen, choice) => {
+    if (chosen) {
+      if (e[field] === undefined) {
+        add(field, `You picked ${code(OTHER)} for ${code(choice)}, but ${code(field)} is missing.`, `Add ${code(field)} with a few words, up to ${LIMITS.other.max} characters. The Altana team reviews it.`);
+      } else if (checkText(field, LIMITS.other)) {
+        const value = e[field];
+        if (!OTHER_TEXT_PATTERN.test(value)) {
+          add(field, `${code(field)} has characters it can not hold.`, `Use only letters, digits, spaces and & , . ' + / ( ), with no dashes or hyphens: write ${code("onchain")}, not ${code("on-chain")}.`);
+        }
+      }
+    } else if (e[field] !== undefined) {
+      add(field, `${code(field)} is only for ${code(choice)} with ${code(OTHER)}.`, `Remove ${code(field)}, or pick ${code(OTHER)} for ${code(choice)}.`);
+    }
+  };
+  checkOther("whoOther", e.who === OTHER, "who");
+  checkOther("howOther", Array.isArray(e.how) && e.how.includes(OTHER), "how");
+
   // how and chains
   const checkIdList = (field, allowed, example) => {
     const value = e[field];
@@ -320,9 +349,23 @@ export function validateEntry({ entry, file, taxonomy, others = [], author = nul
   }
   checkText("notes", LIMITS.notes);
 
-  // logo
+  // featuredOrder: where a featured team sits among the others, 1 first.
+  if (e.featuredOrder !== undefined) {
+    if (!Number.isInteger(e.featuredOrder) || e.featuredOrder < 1 || e.featuredOrder > 99) {
+      add("featuredOrder", `${code("featuredOrder")} must be a whole number from 1 to 99.`, "Write it without quotes, like 1.");
+    } else if (e.featured !== true) {
+      add("featuredOrder", `${code("featuredOrder")} is only for featured teams.`, `Set ${code("featured")} to true, or remove ${code("featuredOrder")}.`);
+    }
+  }
+
+  // logo: an SVG, or a picture the Altana team set (checked on disk by validate-all).
   const expectedLogo = `logos/${pathSlug}.svg`;
-  if (e.logo !== undefined) {
+  const picture = typeof e.logo === "string" ? LOGO_PICTURE_PATTERN.exec(e.logo) : null;
+  if (picture && picture[1] === pathSlug) {
+    if (author != null && !authorIsMaintainer && !jsonEqual(e.logo, getPath(previous, "logo"))) {
+      add("logo", "Only the Altana team can use a picture as a logo.", `Export your logo as an SVG file at ${code(expectedLogo)}.`);
+    }
+  } else if (e.logo !== undefined) {
     if (e.logo !== expectedLogo) {
       add("logo", `${code("logo")} is ${code(e.logo)}.`, `Set it to ${code(expectedLogo)} and put your SVG logo at that path.`);
     } else if (logoSvg == null) {

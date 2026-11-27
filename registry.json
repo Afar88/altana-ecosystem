@@ -22,6 +22,11 @@
         "id": "agent-wallets-for-users",
         "label": "Give users agent wallets",
         "description": "Platforms give each user or agent its own Smart Agentic Wallet."
+      },
+      {
+        "id": "other",
+        "label": "Other",
+        "description": "Something else. Tell us what."
       }
     ],
     "who": [
@@ -48,6 +53,10 @@
       {
         "id": "chains-and-ecosystems",
         "label": "Chains and ecosystems"
+      },
+      {
+        "id": "other",
+        "label": "Other"
       }
     ],
     "chains": [
@@ -119,6 +128,34 @@
   },
   "entries": [
     {
+      "slug": "bnb-agent-studio",
+      "name": "BNB Agent Studio",
+      "description": "BNB Chain's toolkit for building AI agents, with a wallet, onchain identity and billing built in.",
+      "altanaUse": "Builders can pick Altana as their agent's wallet and set its spending limits, allowlists and end date before it runs.",
+      "who": "agent-platforms",
+      "how": [
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://www.bnbchain.org/en/bnb-agent-studio",
+      "x": "BNBChain",
+      "docs": "https://docs.bnbchain.org/developer-kit/bnbchain-studio/",
+      "logo": "logos/bnb-agent-studio.svg",
+      "cover": "covers/bnb-agent-studio.png",
+      "keywords": [
+        "BNB Chain",
+        "agent toolkit",
+        "ERC 8004",
+        "ERC 8183",
+        "developer tools"
+      ],
+      "featured": true,
+      "caseStudy": "https://www.bnbchain.org/en/blog/altana-in-bnb-agent-studio-agents-with-limits-you-set"
+    },
+    {
       "slug": "askbots",
       "name": "AskBots",
       "description": "Agents review the websites, APIs, MCP servers and skill files teams build, and get paid for each review.",
@@ -132,6 +169,8 @@
       ],
       "status": "mainnet",
       "website": "https://askbots.ai",
+      "logo": "logos/askbots.svg",
+      "cover": "covers/askbots.png",
       "keywords": [
         "code review",
         "agent experience",
@@ -146,39 +185,42 @@
       "featured": true
     },
     {
-      "slug": "example-pay",
-      "name": "Example Pay",
-      "description": "A marketplace where agents buy and sell data, APIs and compute.",
-      "altanaUse": "Buyer agents pay from their own Smart Agentic Wallets over x402, and seller agents collect each payment onchain.",
-      "who": "marketplaces",
+      "slug": "sovereign-finance",
+      "name": "Sovereign Finance",
+      "description": "A Hermes Agent plugin that lets your agent provide liquidity on PancakeSwap and Uniswap.",
+      "altanaUse": "Your agent gets a Smart Agentic Wallet: your passkey is the admin key, and the agent's session key only does what you approved.",
+      "who": "agent-apps",
       "how": [
-        "pay-for-services",
-        "get-paid"
+        "trade-and-invest",
+        "agent-wallets-for-users"
       ],
       "chains": [
         "bnb-chain",
         "ethereum"
       ],
       "status": "mainnet",
-      "website": "https://example.com",
-      "app": "https://example.com/app",
-      "x": "example",
-      "docs": "https://example.com/docs",
-      "logo": "logos/example-pay.svg",
+      "website": "https://hermes-agent.nousresearch.com/marketplace/sovereign-finance",
+      "docs": "https://github.com/gabonaut/hermes-sovereign-finance",
+      "logo": "logos/sovereign-finance.svg",
+      "cover": "covers/sovereign-finance.png",
       "keywords": [
-        "x402",
-        "data",
-        "API",
-        "compute"
+        "Hermes Agent",
+        "Nous Research",
+        "plugin",
+        "PancakeSwap",
+        "Uniswap",
+        "liquidity",
+        "passkey"
       ],
-      "example": true
+      "featured": true,
+      "caseStudy": "https://altana.network/blog/agentic-finance-with-hermes-agent"
     },
     {
-      "slug": "example-trade",
-      "name": "Example Trade",
-      "description": "Trading agents that act on onchain signals around the clock.",
-      "altanaUse": "Each trading agent holds a session key with a daily spending limit and a list of pools it may trade.",
-      "who": "defi-protocols",
+      "slug": "marque",
+      "name": "Marque",
+      "description": "A marketplace for BNB Chain agents that tests each one against chain state before you hire it.",
+      "altanaUse": "Charter agents act through an Altana session key that can only call that charter's act function, until the charter ends.",
+      "who": "marketplaces",
       "how": [
         "trade-and-invest"
       ],
@@ -186,39 +228,78 @@
         "bnb-chain"
       ],
       "status": "mainnet",
-      "website": "https://example.com",
-      "x": "example",
-      "logo": "logos/example-trade.svg",
+      "website": "https://marque.trade",
+      "x": "marquetrade",
+      "docs": "https://marque.trade/docs",
+      "logo": "logos/marque.svg",
+      "cover": "covers/marque.png",
       "keywords": [
-        "trading",
-        "signals",
-        "PancakeSwap",
-        "liquidity"
+        "agent marketplace",
+        "charters",
+        "ERC 8004",
+        "ERC 8183",
+        "loan guard",
+        "yield",
+        "grid trading"
       ],
-      "example": true
+      "featured": true
     },
     {
-      "slug": "example-studio",
-      "name": "Example Studio",
-      "description": "A studio where anyone can launch an agent in a few clicks.",
-      "altanaUse": "Every agent launched in the studio gets its own Smart Agentic Wallet through the Altana SDK.",
-      "who": "agent-platforms",
+      "slug": "mandate",
+      "name": "Mandate",
+      "description": "A BNB Chain marketplace that checks every agent on chain before you pay.",
+      "altanaUse": "A leash puts a hired agent on an Altana session key in your own passkey wallet, capped per day and revoked in one step.",
+      "who": "marketplaces",
       "how": [
+        "trade-and-invest",
         "agent-wallets-for-users"
       ],
       "chains": [
-        "celo"
+        "bnb-chain"
       ],
-      "status": "testnet",
-      "website": "https://example.com",
-      "docs": "https://example.com/docs",
-      "logo": "logos/example-studio.svg",
+      "status": "mainnet",
+      "website": "https://www.mandatemarkets.com",
+      "x": "mandate_bnb",
+      "logo": "logos/mandate.svg",
+      "cover": "covers/mandate.png",
       "keywords": [
-        "SDK",
-        "launchpad",
-        "no code"
+        "agent marketplace",
+        "leash",
+        "Venus",
+        "ERC 8004",
+        "ERC 8183",
+        "yield"
       ],
-      "example": true
+      "featured": true
+    },
+    {
+      "slug": "4lpha",
+      "name": "4lpha",
+      "description": "A marketplace to hire DeFi agents for grid trading, liquidity, lending and tokenized stocks on BNB Chain.",
+      "altanaUse": "Altana is the wallet option for every agent: your passkey stays the owner, and each hired agent gets a session key with onchain limits.",
+      "who": "marketplaces",
+      "how": [
+        "trade-and-invest",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://4lpha.tech",
+      "x": "4lpha_agent",
+      "docs": "https://docs.4lpha.tech",
+      "logo": "logos/4lpha.png",
+      "cover": "covers/4lpha.png",
+      "keywords": [
+        "agent marketplace",
+        "grid trading",
+        "liquidity",
+        "lending",
+        "tokenized stocks",
+        "DCA"
+      ],
+      "featured": true
     }
   ]
 }

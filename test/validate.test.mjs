@@ -123,7 +123,32 @@ describe("validateEntry", () => {
     ["cover is for maintainers", (e) => (e.cover = "covers/lumen-labs.png"), "cover", "Only the Altana team"],
     ["cover is named after the slug", (e) => (e.cover = "covers/other-team.png"), "cover", "`covers/lumen-labs.png`"],
     ["cover is a raster image", (e) => (e.cover = "covers/lumen-labs.svg"), "cover", "`covers/lumen-labs.png`"],
+    ["featuredOrder is for maintainers", (e) => Object.assign(e, { featured: true, featuredOrder: 1 }), "featuredOrder", "Only the Altana team"],
+    ["a picture logo is for maintainers", (e) => (e.logo = "logos/lumen-labs.png"), "logo", "Only the Altana team can use a picture"],
+    ["Other for who needs its words", (e) => (e.who = "other"), "whoOther", "a few words"],
+    ["Other for how needs its words", (e) => e.how.push("other"), "howOther", "a few words"],
+    ["whoOther is only for Other", (e) => (e.whoOther = "Payment networks"), "whoOther", "pick `other`"],
+    ["howOther is only for Other", (e) => (e.howOther = "Run auctions"), "howOther", "pick `other`"],
+    ["whoOther is short", (e) => Object.assign(e, { who: "other", whoOther: "ab" }), "whoOther", "at least 3"],
+    ["whoOther is a few words", (e) => Object.assign(e, { who: "other", whoOther: "x".repeat(41) }), "whoOther", "40 characters or fewer"],
+    ["whoOther holds no mention or link", (e) => Object.assign(e, { who: "other", whoOther: "@team see https://x.y" }), "whoOther", "letters, digits, spaces"],
+    ["howOther has no hyphens", (e) => Object.assign(e, { how: ["other"], howOther: "Run on-chain auctions" }), "howOther", "no dashes or hyphens"],
   ];
+
+  it("accepts a featured order and a picture logo from a maintainer", () => {
+    const entry = { ...goodEntry(), featured: true, featuredOrder: 2, logo: "logos/lumen-labs.webp", verification: { vouchedBy: "gabonaut" } };
+    assert.deepEqual(run(entry, { author: "gabonaut", logoSvg: null }), []);
+  });
+
+  it("needs a whole featuredOrder, and only with featured", () => {
+    expectProblem(run({ ...goodEntry(), featured: true, featuredOrder: 1.5 }, { author: "gabonaut" }), "featuredOrder", "without quotes");
+    expectProblem(run({ ...goodEntry(), featuredOrder: 1 }, { author: "gabonaut" }), "featuredOrder", "Set `featured` to true");
+  });
+
+  it("accepts Other with its words", () => {
+    const entry = { ...goodEntry(), who: "other", whoOther: "Payment networks", how: ["pay-for-services", "other"], howOther: "Settle invoices" };
+    assert.deepEqual(run(entry), []);
+  });
 
   for (const [name, change, field, hint] of cases) {
     it(name, () => {
