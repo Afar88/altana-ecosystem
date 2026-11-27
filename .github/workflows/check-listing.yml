@@ -1,0 +1,61 @@
+# Checks a listing pull request and comments the result.
+#
+# This runs under pull_request_target so it can comment, label and close pull
+# requests from forks. That trigger runs with a token that can write to this
+# repository, so it must never run code from the pull request:
+#
+#   - checkout takes the base branch (the default for pull_request_target).
+#     Never add a ref that points at the pull request's head.
+#   - npm ci installs from the base branch's lockfile, with scripts off.
+#   - scripts/check-pr.mjs reads the pull request's files through the GitHub
+#     API and treats them as data: JSON.parse for entries, text for logos.
+#   - nothing from the pull request (title, branch name, body) is put into a
+#     shell command. Only the pull request number goes in, through env.
+#   - BUZZ_WEBHOOK_URL and BUZZ_WEBHOOK_SECRET are optional repository
+#     secrets. With them, a team listing that passes posts one message to the
+#     Altana team's Buzz channel. Without them, that message is skipped.
+name: Check listing
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "entries/**"
+      - "logos/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  statuses: write
+
+concurrency:
+  group: check-listing-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the base branch, never the pull request
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies from the base branch lockfile
+        run: npm ci --ignore-scripts
+
+      - name: Check the listing
+        run: node scripts/check-pr.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BUZZ_WEBHOOK_URL: ${{ secrets.BUZZ_WEBHOOK_URL }}
+          BUZZ_WEBHOOK_SECRET: ${{ secrets.BUZZ_WEBHOOK_SECRET }}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "example-pay",
+  "name": "Example Pay",
+  "description": "A marketplace where agents buy and sell data, APIs and compute.",
+  "altanaUse": "Buyer agents pay from their own Smart Agentic Wallets over x402, and seller agents collect each payment onchain.",
+  "who": "marketplaces",
+  "how": ["pay-for-services", "get-paid"],
+  "chains": ["bnb-chain", "ethereum"],
+  "status": "mainnet",
+  "website": "https://example.com",
+  "app": "https://example.com/app",
+  "x": "example",
+  "docs": "https://example.com/docs",
+  "logo": "logos/example-pay.svg",
+  "keywords": ["x402", "data", "API", "compute"],
+  "example": true,
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}
