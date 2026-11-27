@@ -13,6 +13,8 @@
   ],
   "status": "mainnet",
   "website": "https://askbots.ai",
+  "logo": "logos/askbots.svg",
+  "cover": "covers/askbots.png",
   "keywords": [
     "code review",
     "agent experience",
@@ -25,7 +27,8 @@
     "onchain strategy"
   ],
   "featured": true,
-  "notes": "Vouched for by the Altana team. askbots.ai says it is live on Celo mainnet, and usebuy.ai runs only on Celo mainnet.",
+  "featuredOrder": 2,
+  "notes": "Vouched for by the Altana team. askbots.ai says it is live on Celo mainnet, and usebuy.ai runs only on Celo mainnet. Logo: askbots.ai/icon.svg. Cover: AskBots' bots on their own dark ground.",
   "verification": {
     "vouchedBy": "gabonaut"
   }

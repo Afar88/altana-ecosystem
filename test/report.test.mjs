@@ -66,7 +66,7 @@ describe("renderReport", () => {
   it("says when the last attempt closed the pull request", () => {
     const body = renderReport({ results: [result({ outcome: "fail", format: [{ field: null, message: "Bad.", fix: "Fix it." }] })], outcome: "fail", attempt: { number: 3, closed: true } });
     assert.match(body, /attempt 3 of 3, so this pull request is now closed/);
-    assert.match(body, /founders@altana\.network/);
+    assert.match(body, /altana\.network\/ecosystem#contact/);
   });
 
   it("renders an error that does not count", () => {
@@ -84,6 +84,12 @@ describe("renderReport", () => {
   it("renders a vouched entry", () => {
     const body = renderReport({ results: [result({ vouchedBy: "gabonaut", domain: { status: "skipped", message: "Vouched" }, proofs: [] })], outcome: "pass" });
     assert.match(body, /Skipped, vouched by `gabonaut`/);
+    assertCopy(body);
+  });
+
+  it("asks the reviewers about an Other choice", () => {
+    const body = renderReport({ results: [result({ otherChoices: [{ choice: "who", text: "Payment networks" }] })], outcome: "pass" });
+    assert.match(body, /picked Other for who they are and wrote `Payment networks`/);
     assertCopy(body);
   });
 

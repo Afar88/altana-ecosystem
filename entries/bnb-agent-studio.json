@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "bnb-agent-studio",
+  "name": "BNB Agent Studio",
+  "description": "BNB Chain's toolkit for building AI agents, with a wallet, onchain identity and billing built in.",
+  "altanaUse": "Builders can pick Altana as their agent's wallet and set its spending limits, allowlists and end date before it runs.",
+  "who": "agent-platforms",
+  "how": [
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://www.bnbchain.org/en/bnb-agent-studio",
+  "x": "BNBChain",
+  "docs": "https://docs.bnbchain.org/developer-kit/bnbchain-studio/",
+  "logo": "logos/bnb-agent-studio.svg",
+  "cover": "covers/bnb-agent-studio.png",
+  "keywords": [
+    "BNB Chain",
+    "agent toolkit",
+    "ERC 8004",
+    "ERC 8183",
+    "developer tools"
+  ],
+  "featured": true,
+  "featuredOrder": 1,
+  "caseStudy": "https://www.bnbchain.org/en/blog/altana-in-bnb-agent-studio-agents-with-limits-you-set",
+  "notes": "Vouched for by the Altana team. Cover: BNB Chain's graphic for its post on Altana in BNB Agent Studio. Logo: the BNB Chain symbol from BNB Chain's brand kit.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

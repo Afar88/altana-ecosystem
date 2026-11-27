@@ -34,7 +34,7 @@ Add at least one proof to `verification.proofs`, on the chains you use. Altana s
 - **Attribution tag.** Give the Altana SDK (1.2.0 or later) your app code: `createClient({ chains: [BNB], appCode: "lumen_labs" })`. Every transaction it sends then carries the public tag `altana,lumen_labs` (ERC 8021). Add one proof per chain, each with the hash of one successful transaction on that chain. The app code is lowercase letters, digits and underscores, up to 32 characters, and no other listing may use it.
 - **Smart Agentic Wallet.** The address of a Smart Agentic Wallet with at least one active key in the Keystore on that chain and network.
 
-No onchain proof yet? Write to founders@altana.network. The Altana team can vouch for teams it knows.
+No onchain proof yet? [Contact the Altana team](https://altana.network/ecosystem#contact). It can vouch for teams it knows.
 
 ### 4. Set chains and status
 
@@ -53,9 +53,9 @@ The checks run on every push to the pull request, and a bot comments the result:
 - **Failed.** The comment lists every problem and how to fix it. Push a fix and the checks run again.
 - **Could not finish.** A service the checks need (an RPC, DNS or your website) did not answer. This run does not count. Push again, or wait a few minutes first.
 
-Each GitHub account gets three failed attempts, counted across all its pull requests. After the third, the pull request is closed. If you think a check got it wrong, write to founders@altana.network.
+Each GitHub account gets three failed attempts, counted across all its pull requests. After the third, the pull request is closed. If you think a check got it wrong, [contact the Altana team](https://altana.network/ecosystem#contact).
 
-Questions at any step: founders@altana.network.
+Questions at any step? [Contact the Altana team](https://altana.network/ecosystem#contact).
 
 ## Example entry
 
@@ -107,8 +107,10 @@ A made up team, Lumen Labs, proving its domain with a DNS record and its use of 
 | `name` | yes | Your team's name, up to 48 characters. |
 | `description` | yes | What your team does, one line of 10 to 120 characters. |
 | `altanaUse` | yes | How you use Altana, one line of 10 to 160 characters. |
-| `who` | yes | One of `agent-apps`, `agent-platforms`, `marketplaces`, `defi-protocols`, `developer-tools`, `chains-and-ecosystems`. |
-| `how` | yes | One or more of `pay-for-services`, `get-paid`, `trade-and-invest`, `agent-wallets-for-users`. |
+| `who` | yes | One of `agent-apps`, `agent-platforms`, `marketplaces`, `defi-protocols`, `developer-tools`, `chains-and-ecosystems`, or `other`. |
+| `whoOther` | with `other` | Who you are, in a few words, when none of the others fits. 3 to 40 characters. |
+| `how` | yes | One or more of `pay-for-services`, `get-paid`, `trade-and-invest`, `agent-wallets-for-users`, `other`. |
+| `howOther` | with `other` | What else your agents do, in a few words. 3 to 40 characters. |
 | `chains` | yes | The chains of your proofs, in the order `bnb-chain`, `ethereum`, `celo`. |
 | `status` | yes | `mainnet` or `testnet`, from your proofs. |
 | `website` | yes | Your site, starting with `https://`. |
@@ -121,6 +123,8 @@ A made up team, Lumen Labs, proving its domain with a DNS record and its use of 
 | `verification.domain` | yes | `dns`, `file` or `github-org`. |
 | `verification.githubOrg` | with `github-org` | Your GitHub organization's name. |
 | `verification.proofs` | yes | One to six proofs, as in the example. |
+
+Nothing fits for `who` or `how`? Pick `other` and say what in `whoOther` or `howOther`, with letters, digits, spaces and & , . ' + / ( ) only. Those words show on your listing as written, and the Altana team reviews them: it may add a choice that fits.
 
 `description` and `altanaUse` are shown as written, so keep them plain: no em or en dashes, and no hyphen joining two words (write `onchain`, not `on-chain`). Only public fields reach the site; `verification` and `notes` stay in this repository.
 
@@ -147,7 +151,7 @@ Other commands:
 
 The maintainers are listed in `taxonomy.json` under `maintainers`: `gabonaut` and `dhernz`.
 
-**Fields only maintainers set.** `featured`, `caseStudy`, `cover`, `example` and `verification.vouchedBy` are accepted only in a pull request a maintainer opens. `cover` is the featured team's own graphic for the featured row, as `covers/<slug>.png`, `.jpg` or `.webp`, up to 1 MB and at least 1200 by 630. Ask the team for it, and use it as they send it. A team editing its own listing may keep values the Altana team set, as long as it does not change them.
+**Fields only maintainers set.** `featured`, `featuredOrder`, `caseStudy`, `cover`, `example` and `verification.vouchedBy` are accepted only in a pull request a maintainer opens. `featuredOrder` places a featured team among the others, from 1 first. An entry with `example: true` is a template to copy from: it stays in `entries/` and never reaches `registry.json` or the site. For a team that has no SVG, a maintainer may set `logo` to a picture, as `logos/<slug>.png`, `.jpg` or `.webp`, up to 200 KB and square. `cover` is the featured team's own graphic for the featured row, as `covers/<slug>.png`, `.jpg` or `.webp`, up to 1 MB and at least 1200 by 630. Ask the team for it, and use it as they send it. A team editing its own listing may keep values the Altana team set, as long as it does not change them.
 
 **Vouching.** `"verification": { "vouchedBy": "<maintainer>" }` stands in for the domain and Altana use checks, for teams we know. `website` and `logo` become optional, and the report says who vouched.
 

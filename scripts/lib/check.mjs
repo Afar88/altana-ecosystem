@@ -6,7 +6,7 @@
 import { checkDomain } from "./domain.mjs";
 import { checkProofs } from "./proofs.mjs";
 import { code, isPlainObject } from "./util.mjs";
-import { DOMAIN_METHODS, GITHUB_LOGIN_PATTERN, effectiveVouch, isPublicHostname, parseHttpsUrl, validateEntry } from "./validate.mjs";
+import { DOMAIN_METHODS, GITHUB_LOGIN_PATTERN, OTHER, effectiveVouch, isPublicHostname, parseHttpsUrl, validateEntry } from "./validate.mjs";
 
 /** @typedef {import("./util.mjs").Problem} Problem */
 /** @typedef {import("./domain.mjs").DomainResult} DomainResult */
@@ -21,6 +21,7 @@ import { DOMAIN_METHODS, GITHUB_LOGIN_PATTERN, effectiveVouch, isPublicHostname,
  * @property {DomainResult | null} domain
  * @property {ProofResult[]} proofs
  * @property {Problem[]} consistency
+ * @property {{ choice: "who" | "how", text: string }[]} otherChoices  What the team wrote for Other, for the reviewers.
  * @property {"pass" | "fail" | "error"} outcome
  */
 
@@ -30,6 +31,27 @@ import { DOMAIN_METHODS, GITHUB_LOGIN_PATTERN, effectiveVouch, isPublicHostname,
  * @param {string[]} statuses
  * @returns {"pass" | "fail" | "error"}
  */
+/**
+ * What a team wrote for Other in who or how, once the format check accepts
+ * it, so the report can show the reviewers the new kind of team or use.
+ * @param {unknown} entry
+ * @param {Problem[]} format
+ * @returns {{ choice: "who" | "how", text: string }[]}
+ */
+export function otherChoices(entry, format) {
+  if (!isPlainObject(entry)) return [];
+  const e = /** @type {Record<string, unknown>} */ (entry);
+  const bad = new Set(format.map((problem) => problem.field));
+  const found = [];
+  if (e.who === OTHER && typeof e.whoOther === "string" && !bad.has("whoOther")) {
+    found.push({ choice: /** @type {const} */ ("who"), text: e.whoOther });
+  }
+  if (Array.isArray(e.how) && e.how.includes(OTHER) && typeof e.howOther === "string" && !bad.has("howOther")) {
+    found.push({ choice: /** @type {const} */ ("how"), text: e.howOther });
+  }
+  return found;
+}
+
 export function worstOutcome(statuses) {
   if (statuses.includes("fail")) return "fail";
   if (statuses.includes("error")) return "error";
@@ -91,6 +113,7 @@ export async function checkEntry({
     domain: null,
     proofs: [],
     consistency: [],
+    otherChoices: [],
     outcome: "pass",
   };
 
@@ -107,6 +130,7 @@ export async function checkEntry({
 
   const maintainers = taxonomy.maintainers ?? [];
   result.format = validateEntry({ entry, file, taxonomy, others, author, maintainers, logoSvg, logoBytes, previous });
+  result.otherChoices = otherChoices(entry, result.format);
   if (!isPlainObject(entry)) {
     result.outcome = "fail";
     return result;

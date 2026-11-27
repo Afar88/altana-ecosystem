@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "marque",
+  "name": "Marque",
+  "description": "A marketplace for BNB Chain agents that tests each one against chain state before you hire it.",
+  "altanaUse": "Charter agents act through an Altana session key that can only call that charter's act function, until the charter ends.",
+  "who": "marketplaces",
+  "how": [
+    "trade-and-invest"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://marque.trade",
+  "x": "marquetrade",
+  "docs": "https://marque.trade/docs",
+  "logo": "logos/marque.svg",
+  "cover": "covers/marque.png",
+  "keywords": [
+    "agent marketplace",
+    "charters",
+    "ERC 8004",
+    "ERC 8183",
+    "loan guard",
+    "yield",
+    "grid trading"
+  ],
+  "featured": true,
+  "featuredOrder": 4,
+  "notes": "Vouched for by the Altana team. Cover: marque.trade's share image. Logo: Marque's light mark on Ink, drawn like its own app icon, from its brand kit.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

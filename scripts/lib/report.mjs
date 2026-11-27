@@ -16,7 +16,10 @@ import { code } from "./util.mjs";
 /** @typedef {import("./check.mjs").EntryResult} EntryResult */
 
 export const MAX_ATTEMPTS = 3;
-export const CONTACT = "founders@altana.network";
+/** The contact form on the site, which sends the message itself, so the address is never posted here. */
+export const CONTACT_URL = "https://altana.network/ecosystem#contact";
+/** A markdown link to the contact flow, with the given words. */
+export const contactLink = (words) => `[${words}](${CONTACT_URL})`;
 export const MARKER_NAME = "altana-ecosystem-check";
 
 const STATUS_LABELS = { pass: "Passed", fail: "Failed", error: "Could not check", skipped: "Not checked" };
@@ -61,6 +64,10 @@ function entrySections(result) {
 
   rows.push(["Format", result.format.length ? "Failed" : "Passed"]);
   fixes.push(...result.format.map(problemLine));
+  for (const { choice, text } of result.otherChoices ?? []) {
+    const what = choice === "who" ? "who they are" : "what their agents do";
+    details.push(`Reviewers: this team picked Other for ${what} and wrote ${code(text)}. Decide whether it fits an existing choice or needs a new one.`);
+  }
 
   if (result.vouchedBy) {
     const vouched = `Skipped, vouched by ${code(result.vouchedBy)}`;
@@ -168,7 +175,7 @@ export function renderReport({ results, outcome, fileProblems = null, attempt = 
   } else if (outcome === "error") {
     lines.push("This run does not count as an attempt. Push a new commit to run the checks again, or wait a few minutes first if a service is down.");
   } else if (attempt?.closed) {
-    lines.push(`This was attempt ${attempt.number} of ${MAX_ATTEMPTS}, so this pull request is now closed. If you think a check got it wrong, write to ${CONTACT}.`);
+    lines.push(`This was attempt ${attempt.number} of ${MAX_ATTEMPTS}, so this pull request is now closed. If you think a check got it wrong, ${contactLink("contact the Altana team")}.`);
   } else if (attempt) {
     lines.push(`This was attempt ${attempt.number} of ${MAX_ATTEMPTS}. Push a fix to this branch and the checks run again.`);
   } else {
@@ -186,7 +193,7 @@ export function renderLimitComment({ author, slugs }) {
     buildMarker("limit", slugs),
     "## Listing check: no attempts left",
     "",
-    `${code(author)} has used all ${MAX_ATTEMPTS} attempts, so this pull request is closed. Write to ${CONTACT} and the Altana team will help you get listed.`,
+    `${code(author)} has used all ${MAX_ATTEMPTS} attempts, so this pull request is closed. ${contactLink("Contact the Altana team")} and they will help you get listed.`,
     "",
   ].join("\n");
 }

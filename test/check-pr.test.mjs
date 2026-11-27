@@ -216,7 +216,7 @@ describe("runPullRequestCheck", () => {
     const { outcome, body } = await run(gh, dnsMissing);
     assert.equal(outcome, "fail");
     assert.match(body, /attempt 3 of 3, so this pull request is now closed/);
-    assert.match(body, /founders@altana\.network/);
+    assert.match(body, /altana\.network\/ecosystem#contact/);
     assert.deepEqual(gh.named("addLabels"), [[7, [LABELS.changes.name, LABELS.used.name]]]);
     assert.deepEqual(gh.named("closePull"), [[7]]);
   });
@@ -226,7 +226,7 @@ describe("runPullRequestCheck", () => {
     const { outcome, body } = await run(gh, dnsOk);
     assert.equal(outcome, "limit");
     assert.match(body, /^<!-- altana-ecosystem-check result=limit/);
-    assert.match(body, /founders@altana\.network/);
+    assert.match(body, /altana\.network\/ecosystem#contact/);
     assert.deepEqual(gh.named("closePull"), [[7]]);
     assert.deepEqual(gh.named("addLabels"), [[7, [LABELS.used.name]]]);
     assert.deepEqual(gh.named("getFileText"), [], "does not run the checks");

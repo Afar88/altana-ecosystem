@@ -20,8 +20,8 @@ describe("validateSvg", () => {
     assert.deepEqual(validateSvg(GOOD_SVG), []);
   });
 
-  it("passes every logo in the repo", () => {
-    for (const name of fs.readdirSync(new URL("../logos/", import.meta.url))) {
+  it("passes every SVG logo in the repo", () => {
+    for (const name of fs.readdirSync(new URL("../logos/", import.meta.url)).filter((file) => file.endsWith(".svg"))) {
       assert.deepEqual(validateSvg(fs.readFileSync(new URL(`../logos/${name}`, import.meta.url), "utf8")), [], name);
     }
   });
