@@ -1,0 +1,6 @@
+* @gabonaut @dhernz
+
+# Listings have no code owners, so opening one does not ask for reviews before
+# its checks pass. The listing bot asks for them once they do, and posts in Buzz.
+/entries/
+/logos/

@@ -1,0 +1,224 @@
+{
+  "$comment": "Generated from entries/ by scripts/build-registry.mjs. Edit the entry files, never this one.",
+  "version": 1,
+  "taxonomy": {
+    "how": [
+      {
+        "id": "pay-for-services",
+        "label": "Pay for services",
+        "description": "Agents pay for APIs, data and services on their own."
+      },
+      {
+        "id": "get-paid",
+        "label": "Get paid",
+        "description": "Agents sell services and collect payment."
+      },
+      {
+        "id": "trade-and-invest",
+        "label": "Trade and invest",
+        "description": "Agents trade, lend and provide liquidity."
+      },
+      {
+        "id": "agent-wallets-for-users",
+        "label": "Give users agent wallets",
+        "description": "Platforms give each user or agent its own Smart Agentic Wallet."
+      }
+    ],
+    "who": [
+      {
+        "id": "agent-apps",
+        "label": "Agent apps"
+      },
+      {
+        "id": "agent-platforms",
+        "label": "Agent platforms"
+      },
+      {
+        "id": "marketplaces",
+        "label": "Marketplaces"
+      },
+      {
+        "id": "defi-protocols",
+        "label": "DeFi protocols"
+      },
+      {
+        "id": "developer-tools",
+        "label": "Developer tools"
+      },
+      {
+        "id": "chains-and-ecosystems",
+        "label": "Chains and ecosystems"
+      }
+    ],
+    "chains": [
+      {
+        "id": "bnb-chain",
+        "label": "BNB Chain",
+        "networks": {
+          "mainnet": {
+            "chainId": 56,
+            "rpc": "https://bsc-dataseed.bnbchain.org",
+            "keyStore": "0x6572427ED530BadcF7375Cf9A4709D8d2b0E7E0a",
+            "explorer": "https://bscscan.com"
+          },
+          "testnet": {
+            "chainId": 97,
+            "rpc": "https://bsc-testnet-rpc.publicnode.com",
+            "keyStore": "0x6b8361C29d05D498b1a12B54A37310f94171E94A",
+            "explorer": "https://testnet.bscscan.com"
+          }
+        }
+      },
+      {
+        "id": "ethereum",
+        "label": "Ethereum",
+        "networks": {
+          "mainnet": {
+            "chainId": 1,
+            "rpc": "https://ethereum-rpc.publicnode.com",
+            "keyStore": "0xb70fDa90C1d576Ba8399946a0c10ECD9d9Ea923b",
+            "explorer": "https://etherscan.io"
+          },
+          "testnet": {
+            "chainId": 11155111,
+            "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+            "keyStore": "0x38Aaf396F462Ad3a4F38ADa653AF6bDEA55F772d",
+            "explorer": "https://sepolia.etherscan.io"
+          }
+        }
+      },
+      {
+        "id": "celo",
+        "label": "Celo",
+        "networks": {
+          "mainnet": {
+            "chainId": 42220,
+            "rpc": "https://forno.celo.org",
+            "keyStore": "0x83b30935f36d6ccf9B1ec3b5E47F2866b97cd27c",
+            "explorer": "https://celoscan.io"
+          },
+          "testnet": {
+            "chainId": 11142220,
+            "rpc": "https://forno.celo-sepolia.celo-testnet.org",
+            "keyStore": "0xCC3df52B6aD826781AAD86EcEB1459ed0b1Ae3F6",
+            "explorer": "https://sepolia.celoscan.io"
+          }
+        }
+      }
+    ],
+    "statuses": [
+      {
+        "id": "mainnet",
+        "label": "Mainnet"
+      },
+      {
+        "id": "testnet",
+        "label": "Testnet"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "slug": "askbots",
+      "name": "AskBots",
+      "description": "Agents review the websites, APIs, MCP servers and skill files teams build, and get paid for each review.",
+      "altanaUse": "Review agents for marketing, UI and UX, and onchain strategy pay for services on usebuy.ai from Smart Agentic Wallets with permissions.",
+      "who": "agent-apps",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "celo"
+      ],
+      "status": "mainnet",
+      "website": "https://askbots.ai",
+      "keywords": [
+        "code review",
+        "agent experience",
+        "user testing",
+        "usebuy.ai",
+        "buy",
+        "marketing",
+        "UI",
+        "UX",
+        "onchain strategy"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "example-pay",
+      "name": "Example Pay",
+      "description": "A marketplace where agents buy and sell data, APIs and compute.",
+      "altanaUse": "Buyer agents pay from their own Smart Agentic Wallets over x402, and seller agents collect each payment onchain.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "get-paid"
+      ],
+      "chains": [
+        "bnb-chain",
+        "ethereum"
+      ],
+      "status": "mainnet",
+      "website": "https://example.com",
+      "app": "https://example.com/app",
+      "x": "example",
+      "docs": "https://example.com/docs",
+      "logo": "logos/example-pay.svg",
+      "keywords": [
+        "x402",
+        "data",
+        "API",
+        "compute"
+      ],
+      "example": true
+    },
+    {
+      "slug": "example-trade",
+      "name": "Example Trade",
+      "description": "Trading agents that act on onchain signals around the clock.",
+      "altanaUse": "Each trading agent holds a session key with a daily spending limit and a list of pools it may trade.",
+      "who": "defi-protocols",
+      "how": [
+        "trade-and-invest"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://example.com",
+      "x": "example",
+      "logo": "logos/example-trade.svg",
+      "keywords": [
+        "trading",
+        "signals",
+        "PancakeSwap",
+        "liquidity"
+      ],
+      "example": true
+    },
+    {
+      "slug": "example-studio",
+      "name": "Example Studio",
+      "description": "A studio where anyone can launch an agent in a few clicks.",
+      "altanaUse": "Every agent launched in the studio gets its own Smart Agentic Wallet through the Altana SDK.",
+      "who": "agent-platforms",
+      "how": [
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "celo"
+      ],
+      "status": "testnet",
+      "website": "https://example.com",
+      "docs": "https://example.com/docs",
+      "logo": "logos/example-studio.svg",
+      "keywords": [
+        "SDK",
+        "launchpad",
+        "no code"
+      ],
+      "example": true
+    }
+  ]
+}

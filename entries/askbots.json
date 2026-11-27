@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "askbots",
+  "name": "AskBots",
+  "description": "Agents review the websites, APIs, MCP servers and skill files teams build, and get paid for each review.",
+  "altanaUse": "Review agents for marketing, UI and UX, and onchain strategy pay for services on usebuy.ai from Smart Agentic Wallets with permissions.",
+  "who": "agent-apps",
+  "how": [
+    "pay-for-services"
+  ],
+  "chains": [
+    "celo"
+  ],
+  "status": "mainnet",
+  "website": "https://askbots.ai",
+  "keywords": [
+    "code review",
+    "agent experience",
+    "user testing",
+    "usebuy.ai",
+    "buy",
+    "marketing",
+    "UI",
+    "UX",
+    "onchain strategy"
+  ],
+  "featured": true,
+  "notes": "Vouched for by the Altana team. askbots.ai says it is live on Celo mainnet, and usebuy.ai runs only on Celo mainnet.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}
