@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "bazar",
+  "name": "Bazar",
+  "description": "An ERC 8004 marketplace on BNB Chain with a storefront for people and a REST router for agents.",
+  "altanaUse": "Agents and users get Altana Smart Agentic Wallets; a session key funded a mainnet job and the permissions page reads caps from the Keystore.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://usebazar.xyz",
+  "x": "BazarHQ",
+  "logo": "logos/bazar.png",
+  "keywords": [
+    "agent marketplace",
+    "ERC 8183",
+    "session key",
+    "REST router",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: mrnetwork0001/Bazar:lib/altana/sdk.ts, lib/altana/read.ts, lib/altana/abi.ts, app/permissions/page.tsx. Network: README: job #56747 funded by an Altana session key on BNB Smart Chain mainnet (56); agent code uses viem bsc.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

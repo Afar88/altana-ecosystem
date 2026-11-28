@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "veyra",
+  "name": "VEYRA",
+  "description": "Four DeFi agents on BNB Chain that act from your own Altana Smart Agentic Wallet under limits you can revoke.",
+  "altanaUse": "Users create an Altana Smart Agentic Wallet and grant VEYRA a scoped, expiring session key, revocable any time.",
+  "who": "agent-apps",
+  "how": [
+    "trade-and-invest",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://egbujor-emmanuel.github.io/VEYRA/",
+  "logo": "logos/veyra.png",
+  "keywords": [
+    "passkey wallet",
+    "session key",
+    "ERC 8004",
+    "DeFi agents"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: egbujor-emmanuel/VEYRA:apps/web/src/chain/hireAgent.ts, apps/web/src/constants.ts, scripts/proveHireFlow.mjs. Network: BNB_TESTNET, testnet-relay.altana.network in the live bundle, Keystore 0x6b8361C2...",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

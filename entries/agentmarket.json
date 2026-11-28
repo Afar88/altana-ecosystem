@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "agentmarket",
+  "name": "AgentMarket",
+  "description": "A BNB Chain marketplace to discover, hire, fund and run agents with ERC 8183 jobs.",
+  "altanaUse": "Users create an Altana Smart Agentic Wallet and grant a scoped session so a hired agent can run tasks within a spend cap.",
+  "who": "agent-platforms",
+  "how": [
+    "pay-for-services",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://agentmarket-nu.vercel.app",
+  "logo": "logos/agentmarket.svg",
+  "keywords": [
+    "agent marketplace",
+    "ERC 8183",
+    "passkey wallet",
+    "session key"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: Isaacava/vitejs-vite-evqziawy:src/lib/altanaWallet.ts, src/lib/altanaSession.ts, src/AltanaWalletGate.tsx. Network: BNB_TESTNET and chainId 97 in altanaWallet.ts; site uses testnet-relay.altana.network",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

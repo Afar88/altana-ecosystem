@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "grabit",
+  "name": "Grabit",
+  "description": "A BNB Chain agent marketplace that shows only what the chain can prove about each agent.",
+  "altanaUse": "The agent acts from an Altana Smart Agentic Wallet through a session key limited to eight ERC 8183 calls, a daily cap and a one hour expiry.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://grabit.gana003.workers.dev",
+  "logo": "logos/grabit.png",
+  "keywords": [
+    "agent marketplace",
+    "session keys",
+    "ERC 8183",
+    "Keystore",
+    "onchain proof"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: mycyi1994-hash/GrabitBNBHackton:lib/altana.ts; lib/erc8183-hire.ts; app/api/altana/hire/route.ts. Network: authority page shows TEST NETWORK chain 97; KeyStore 0x6b8361C2 in docs/ONCHAIN_RECEIPTS.md",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

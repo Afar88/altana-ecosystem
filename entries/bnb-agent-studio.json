@@ -2,8 +2,8 @@
   "$schema": "../schema/entry.schema.json",
   "slug": "bnb-agent-studio",
   "name": "BNB Agent Studio",
-  "description": "BNB Chain's toolkit for building AI agents, with a wallet, onchain identity and billing built in.",
-  "altanaUse": "Builders can pick Altana as their agent's wallet and set its spending limits, allowlists and end date before it runs.",
+  "description": "BNB Chain's toolkit for building agents, with a wallet, onchain identity and billing built in.",
+  "altanaUse": "Builders can pick the Altana Smart Agentic Wallet for their agent and set its spending limits, allowlists and end date before it runs.",
   "who": "agent-platforms",
   "how": [
     "agent-wallets-for-users"

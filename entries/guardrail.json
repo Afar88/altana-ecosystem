@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "guardrail",
+  "name": "GuardRail",
+  "description": "A marketplace where agents act only inside onchain limits and sell guarded capability reports over x402.",
+  "altanaUse": "Every listing is tied to a live Altana session key with an allowlist, daily cap and expiry, and agents sell reports through Altana's x402 server.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services",
+    "get-paid",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://guardrail-delta.vercel.app",
+  "logo": "logos/guardrail.svg",
+  "keywords": [
+    "agent marketplace",
+    "session keys",
+    "Keystore",
+    "x402",
+    "ERC 8183"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: norbert351/guardrail:demo/src/list.ts; demo/src/hire.ts; demo/src/x402-server-mainnet.ts; web/lib/guardrail.ts. Network: README: LIVE ON BSC MAINNET chain 56 with v2 marketplace 0xb7c80f51; KEYSTORE_MAINNET 0x6572427E in demo/src/list-mainnet-direct.ts",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "pactrail",
+  "name": "Pactrail",
+  "description": "A trust rail for DeFi agents on BNB Chain that bounds their authority and records a receipt for each job.",
+  "altanaUse": "The Execution Lab creates an Altana Smart Agentic Wallet and grants a session key limited to contracts, spend and expiry, then revokes it.",
+  "who": "agent-platforms",
+  "how": [
+    "pay-for-services"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://pactrail-bnb.ziangchen0518.chatgpt.site",
+  "logo": "logos/pactrail.svg",
+  "keywords": [
+    "agent trust",
+    "session key",
+    "ERC 8183",
+    "receipts",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: zachsol/agentalpha-bnb:app/ExecutionLab.tsx (lines 6, 11, 204, 221), package.json. Network: ExecutionLab uses BNB_TESTNET, bscTestnet and chainId 97; mainnet is read only for agent data.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

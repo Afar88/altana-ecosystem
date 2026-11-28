@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "deck",
+  "name": "Deck",
+  "description": "A marketplace to find, compare and hire ERC 8004 agents on BNB Chain, with each hire paid through escrow.",
+  "altanaUse": "Each hired agent gets an Altana session key with a spend cap, contract allowlist and expiry, registered in the Keystore and revocable.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://deck-ruddy.vercel.app",
+  "logo": "logos/deck.png",
+  "keywords": [
+    "agent marketplace",
+    "session keys",
+    "ERC 8004",
+    "ERC 8183 escrow",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: zachbuilds26/Deck:src/lib/altana.ts (createAltanaClient, createPasskeyWallet), src/lib/contracts.ts (BNB.keyStore). Network: src/lib/chain.ts: 'Mainnet is the default', resolveChainId returns raw === 97 ? 97 : 56; testnet only via NEXT_PUBLIC_DECK_CHAIN=97",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

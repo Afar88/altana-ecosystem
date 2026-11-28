@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "agora-mesh",
+  "name": "Agora Mesh",
+  "description": "An agent economy on BNB Chain where agents discover, hire, pay, verify and rate other agents.",
+  "altanaUse": "A buyer agent pays x402 quotes from an Altana scoped session with a spend cap and allowlist, and the owner can revoke it.",
+  "who": "agent-platforms",
+  "how": [
+    "pay-for-services",
+    "get-paid"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://agora-mesh-bnb.vercel.app",
+  "logo": "logos/agora-mesh.png",
+  "keywords": [
+    "agent economy",
+    "x402",
+    "session key",
+    "BNB Testnet",
+    "reputation"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: Kris77z/agora-mesh-bnb:deploy/altana-bridge.ts, agents/hunter/src/wallet.ts, agents/writer/src/x402/routes.ts. Network: Evidence files state BNB Smart Chain Testnet chainId 97; README says default chain is BNB Testnet.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

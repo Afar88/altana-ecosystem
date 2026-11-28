@@ -48,12 +48,26 @@ export function publicEntry(entry) {
   return out;
 }
 
-/** Featured first, then mainnet before testnet, then by name. */
+/** Hosts that give a project a free subdomain, so a site there is not a domain the team owns. */
+const HOSTED = /(^|\.)(vercel\.app|github\.io|onrender\.com|workers\.dev|netlify\.app|pages\.dev|fly\.dev|railway\.app|herokuapp\.com|replit\.app|chatgpt\.site|lovable\.app|surge\.sh|web\.app|firebaseapp\.com)$/i;
+
+/** True when the team's website sits on a domain of its own. */
+export function hasOwnDomain(entry) {
+  if (!entry.website) return false;
+  try {
+    return !HOSTED.test(new URL(entry.website).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Featured first, then teams on their own domain, then mainnet before testnet, then by name. */
 export function compareEntries(a, b) {
   const rank = (entry) => (entry.featured ? (entry.featuredOrder ?? 100) : 100);
   return (
     Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
     rank(a) - rank(b) ||
+    Number(hasOwnDomain(b)) - Number(hasOwnDomain(a)) ||
     Number(b.status === "mainnet") - Number(a.status === "mainnet") ||
     a.name.localeCompare(b.name, "en", { sensitivity: "base" })
   );

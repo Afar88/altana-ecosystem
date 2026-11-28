@@ -113,7 +113,7 @@ A made up team, Lumen Labs, proving its domain with a DNS record and its use of 
 | `howOther` | with `other` | What else your agents do, in a few words. 3 to 40 characters. |
 | `chains` | yes | The chains of your proofs, in the order `bnb-chain`, `ethereum`, `celo`. |
 | `status` | yes | `mainnet` or `testnet`, from your proofs. |
-| `website` | yes | Your site, starting with `https://`. |
+| `website` | yes | Your site, starting with `https://`. Teams on a domain of their own are listed before teams on a free hosting address such as `vercel.app` or `github.io`. |
 | `logo` | yes | `logos/<slug>.svg`. |
 | `app`, `docs` | no | Links starting with `https://`. |
 | `x` | no | Your X handle without the @. |
