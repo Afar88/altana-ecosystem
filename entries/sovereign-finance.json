@@ -3,7 +3,7 @@
   "slug": "sovereign-finance",
   "name": "Sovereign Finance",
   "description": "A Hermes Agent plugin that lets your agent provide liquidity on PancakeSwap and Uniswap.",
-  "altanaUse": "Your agent gets a Smart Agentic Wallet: your passkey is the admin key, and the agent's session key only does what you approved.",
+  "altanaUse": "Your agent gets an Altana Smart Agentic Wallet: your passkey is the admin key, and the agent's session key only does what you approved.",
   "who": "agent-apps",
   "how": [
     "trade-and-invest",

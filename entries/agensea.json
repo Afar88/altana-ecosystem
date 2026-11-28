@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "agensea",
+  "name": "AgenSea",
+  "description": "A BNB Chain agent marketplace that measures which ERC 8004 agents have real clients and lets you hire one.",
+  "altanaUse": "Hired agents run on Altana session keys with a call allowlist, spend cap and expiry. Jobs settle through ERC 8183 escrow on BNB testnet.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://agensea-navy.vercel.app",
+  "logo": "logos/agensea.svg",
+  "keywords": [
+    "agent marketplace",
+    "session key",
+    "ERC 8183",
+    "ERC 8004",
+    "BNB testnet"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: shrooms08/agensea:apps/web/lib/server/hire.ts (createClient BNB_TESTNET, buildHireCalls), apps/agents/src/scripts/revoke_probe.ts. Network: hire.ts createClient chains BNB_TESTNET; docs page lists Keystore 0x6b8361C2… on chain 97",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "knot",
+  "name": "Knot",
+  "description": "A marketplace for comparing BNB Chain agents on your task and hiring them with signed quotes and evidence.",
+  "altanaUse": "Hires are built with the Altana SDK's ERC 8183 call builder, and the team proved a session key with set limits on testnet.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://knotmarkets.xyz",
+  "logo": "logos/knot.png",
+  "keywords": [
+    "agent marketplace",
+    "ERC 8183",
+    "signed quotes",
+    "bounded authority"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: Enoch208/knot:apps/api/src/post-funding.ts; packages/commerce/src/hire.ts; evidence/testnet/bounded-authority-grant-revoke.json. Network: Mainnet manifest has writeEnabled false; commerce on chainId 97; KeyStore 0x6b8361C2 in evidence",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

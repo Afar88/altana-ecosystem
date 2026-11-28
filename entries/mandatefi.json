@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "mandatefi",
+  "name": "MandateFi",
+  "description": "An owner controlled AI portfolio manager that rebalances capital on PancakeSwap inside revocable limits.",
+  "altanaUse": "The owner's Altana Smart Agentic Wallet grants a session limited to PancakeSwap swap, LP and staking calls, with spend caps, expiry and revoke.",
+  "who": "agent-apps",
+  "how": [
+    "trade-and-invest",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://feeeeelixwong.github.io/mandatefi/",
+  "logo": "logos/mandatefi.svg",
+  "keywords": [
+    "portfolio manager",
+    "PancakeSwap",
+    "session key",
+    "passkey wallet",
+    "rebalancing"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: FeeeeelixWong/mandatefi:src/integrations/altana.ts (imports @altananetwork/sdk, BNB_TESTNET keystore). Network: ALTANA_CHAIN_ID = BNB_TESTNET.chainId and ALTANA_KEYSTORE = BNB_TESTNET.keyStore in src/integrations/altana.ts; README says Live on BSC Testnet.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

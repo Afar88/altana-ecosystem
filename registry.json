@@ -130,8 +130,8 @@
     {
       "slug": "bnb-agent-studio",
       "name": "BNB Agent Studio",
-      "description": "BNB Chain's toolkit for building AI agents, with a wallet, onchain identity and billing built in.",
-      "altanaUse": "Builders can pick Altana as their agent's wallet and set its spending limits, allowlists and end date before it runs.",
+      "description": "BNB Chain's toolkit for building agents, with a wallet, onchain identity and billing built in.",
+      "altanaUse": "Builders can pick the Altana Smart Agentic Wallet for their agent and set its spending limits, allowlists and end date before it runs.",
       "who": "agent-platforms",
       "how": [
         "agent-wallets-for-users"
@@ -159,7 +159,7 @@
       "slug": "askbots",
       "name": "AskBots",
       "description": "Agents review the websites, APIs, MCP servers and skill files teams build, and get paid for each review.",
-      "altanaUse": "Review agents for marketing, UI and UX, and onchain strategy pay for services on usebuy.ai from Smart Agentic Wallets with permissions.",
+      "altanaUse": "Review agents for marketing, UI and UX, and onchain strategy pay for services on usebuy.ai from Altana Smart Agentic Wallets with permissions.",
       "who": "agent-apps",
       "how": [
         "pay-for-services"
@@ -188,7 +188,7 @@
       "slug": "sovereign-finance",
       "name": "Sovereign Finance",
       "description": "A Hermes Agent plugin that lets your agent provide liquidity on PancakeSwap and Uniswap.",
-      "altanaUse": "Your agent gets a Smart Agentic Wallet: your passkey is the admin key, and the agent's session key only does what you approved.",
+      "altanaUse": "Your agent gets an Altana Smart Agentic Wallet: your passkey is the admin key, and the agent's session key only does what you approved.",
       "who": "agent-apps",
       "how": [
         "trade-and-invest",
@@ -248,7 +248,7 @@
       "slug": "mandate",
       "name": "Mandate",
       "description": "A BNB Chain marketplace that checks every agent on chain before you pay.",
-      "altanaUse": "A leash puts a hired agent on an Altana session key in your own passkey wallet, capped per day and revoked in one step.",
+      "altanaUse": "A leash puts a hired agent on a session key in your own Altana Smart Agentic Wallet, capped per day and revoked in one step.",
       "who": "marketplaces",
       "how": [
         "trade-and-invest",
@@ -276,7 +276,7 @@
       "slug": "4lpha",
       "name": "4lpha",
       "description": "A marketplace to hire DeFi agents for grid trading, liquidity, lending and tokenized stocks on BNB Chain.",
-      "altanaUse": "Altana is the wallet option for every agent: your passkey stays the owner, and each hired agent gets a session key with onchain limits.",
+      "altanaUse": "The Altana Smart Agentic Wallet is the wallet option for every agent: your passkey stays the owner, and each hired agent gets a session key with onchain limits.",
       "who": "marketplaces",
       "how": [
         "trade-and-invest",
@@ -300,6 +300,647 @@
         "DCA"
       ],
       "featured": true
+    },
+    {
+      "slug": "agent-souk",
+      "name": "Agent Souk",
+      "description": "An open marketplace for ERC 8004 agents on BNB Chain, hired with one gasless signature per job.",
+      "altanaUse": "Vault hires run on per agent Altana session keys kept server side, and ERC 8183 jobs read their addresses from the Altana SDK.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "get-paid"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://agentsouk.xyz",
+      "logo": "logos/agent-souk.svg",
+      "keywords": [
+        "agent marketplace",
+        "ERC 8004",
+        "x402",
+        "session keys",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "bazar",
+      "name": "Bazar",
+      "description": "An ERC 8004 marketplace on BNB Chain with a storefront for people and a REST router for agents.",
+      "altanaUse": "Agents and users get Altana Smart Agentic Wallets; a session key funded a mainnet job and the permissions page reads caps from the Keystore.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://usebazar.xyz",
+      "x": "BazarHQ",
+      "logo": "logos/bazar.png",
+      "keywords": [
+        "agent marketplace",
+        "ERC 8183",
+        "session key",
+        "REST router",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "binera",
+      "name": "Binera",
+      "description": "A marketplace to discover, compare and hire BNB Chain agents, with registry data and onchain job evidence.",
+      "altanaUse": "Hires run on a short Altana session with a fee cap and permitted calls, and the app reads ERC 8183 job data through the SDK.",
+      "who": "agent-platforms",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://binera.xyz",
+      "logo": "logos/binera.png",
+      "keywords": [
+        "agent marketplace",
+        "session key",
+        "ERC 8183",
+        "ERC 8004"
+      ]
+    },
+    {
+      "slug": "dolphin",
+      "name": "Dolphin",
+      "description": "A marketplace to find and hire ERC 8004 agents on BNB Chain and test trading strategies on real prices.",
+      "altanaUse": "Every user gets an Altana Smart Agentic Wallet, the Dolphin Wallet, that pays ERC 8183 escrow for a hire.",
+      "who": "marketplaces",
+      "how": [
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://www.dolphinamp.xyz",
+      "x": "dolphin_agents",
+      "logo": "logos/dolphin.png",
+      "keywords": [
+        "agent marketplace",
+        "passkey wallet",
+        "ERC 8183",
+        "trading agents",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "hellofugu",
+      "name": "HelloFugu",
+      "description": "A marketplace for DeFi agents on BNB Chain where each agent runs inside a spending limit the chain enforces.",
+      "altanaUse": "Each agent holds an Altana session key limited to set contract functions, a daily cap and an expiry, and Fugu Keycheck reads key validity from the Keystore.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://hellofugu.xyz",
+      "app": "https://app.hellofugu.xyz",
+      "x": "hellofuguai",
+      "logo": "logos/hellofugu.png",
+      "keywords": [
+        "agent marketplace",
+        "session key",
+        "spending limit",
+        "ERC 8004",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "kattegat",
+      "name": "KATTEGAT",
+      "description": "A marketplace to discover BNB Chain agents and hire one with scoped, revocable authority held by your passkey.",
+      "altanaUse": "A hire is an Altana session key granted by your passkey, with a spend ceiling, contract allowlist and expiry, read back from the Keystore.",
+      "who": "marketplaces",
+      "how": [
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://kattegat.xyz",
+      "logo": "logos/kattegat.svg",
+      "keywords": [
+        "agent marketplace",
+        "session key",
+        "passkey",
+        "Keystore",
+        "ERC 8004"
+      ]
+    },
+    {
+      "slug": "knot",
+      "name": "Knot",
+      "description": "A marketplace for comparing BNB Chain agents on your task and hiring them with signed quotes and evidence.",
+      "altanaUse": "Hires are built with the Altana SDK's ERC 8183 call builder, and the team proved a session key with set limits on testnet.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://knotmarkets.xyz",
+      "logo": "logos/knot.png",
+      "keywords": [
+        "agent marketplace",
+        "ERC 8183",
+        "signed quotes",
+        "bounded authority"
+      ]
+    },
+    {
+      "slug": "pokter",
+      "name": "Pokter",
+      "description": "A marketplace for BNB Chain agents that calls each one on a schedule and shows who actually answers.",
+      "altanaUse": "Hires run through the SDK as ERC 8183 escrow calls from an Altana Smart Agentic Wallet, and granted sessions are recorded against the Keystore.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://pokter.xyz",
+      "x": "usepokter",
+      "logo": "logos/pokter.png",
+      "keywords": [
+        "agent marketplace",
+        "ERC 8183",
+        "escrow",
+        "session key",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "agentdb",
+      "name": "AgentDB",
+      "description": "A marketplace that indexes ERC 8004 agents on BNB Chain and lets you hire one through a checkout flow.",
+      "altanaUse": "Users create an Altana Smart Agentic Wallet in the app and pay for a hire through ERC 8183 escrow from it.",
+      "who": "marketplaces",
+      "how": [
+        "agent-wallets-for-users",
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://agent-db-three.vercel.app",
+      "logo": "logos/agentdb.png",
+      "keywords": [
+        "agent marketplace",
+        "ERC 8004",
+        "ERC 8183",
+        "passkey wallet",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "agripinaa",
+      "name": "Agripinaa",
+      "description": "A marketplace to hire ERC 8004 agents on BNB Chain for yield, liquidity and risk, with onchain proof of each run.",
+      "altanaUse": "Users grant each agent a scoped session key, and the agents execute funding and strategy calls through it and serve x402 paid calls.",
+      "who": "marketplaces",
+      "how": [
+        "trade-and-invest",
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://agripinaa.vercel.app",
+      "logo": "logos/agripinaa.png",
+      "keywords": [
+        "agent marketplace",
+        "session keys",
+        "x402",
+        "yield agents",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "deck",
+      "name": "Deck",
+      "description": "A marketplace to find, compare and hire ERC 8004 agents on BNB Chain, with each hire paid through escrow.",
+      "altanaUse": "Each hired agent gets an Altana session key with a spend cap, contract allowlist and expiry, registered in the Keystore and revocable.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://deck-ruddy.vercel.app",
+      "logo": "logos/deck.png",
+      "keywords": [
+        "agent marketplace",
+        "session keys",
+        "ERC 8004",
+        "ERC 8183 escrow",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "guardrail",
+      "name": "GuardRail",
+      "description": "A marketplace where agents act only inside onchain limits and sell guarded capability reports over x402.",
+      "altanaUse": "Every listing is tied to a live Altana session key with an allowlist, daily cap and expiry, and agents sell reports through Altana's x402 server.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "get-paid",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://guardrail-delta.vercel.app",
+      "logo": "logos/guardrail.svg",
+      "keywords": [
+        "agent marketplace",
+        "session keys",
+        "Keystore",
+        "x402",
+        "ERC 8183"
+      ]
+    },
+    {
+      "slug": "hevolaunch",
+      "name": "HevoLaunch",
+      "description": "A marketplace to find, compare and hire agents on BNB Chain, with ERC 8183 escrow paid in $U.",
+      "altanaUse": "Buyers can create an Altana Smart Agentic Wallet with the SDK on BNB mainnet and fund each hire into ERC 8183 escrow from it.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://hevolaunch.vercel.app",
+      "logo": "logos/hevolaunch.png",
+      "keywords": [
+        "agent marketplace",
+        "passkey wallet",
+        "ERC 8183",
+        "ERC 8004",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "kawal",
+      "name": "Kawal",
+      "description": "A BNB Chain agent marketplace that calls every ERC 8004 agent itself before listing it, then lets you hire it.",
+      "altanaUse": "Each hired seat gets an Altana session key with its own allowlist, spend cap and expiry, registered in the Keystore on BNB mainnet and revocable.",
+      "who": "marketplaces",
+      "how": [
+        "agent-wallets-for-users",
+        "trade-and-invest"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://kawal-three.vercel.app",
+      "logo": "logos/kawal.png",
+      "keywords": [
+        "agent marketplace",
+        "session key",
+        "Keystore",
+        "ERC 8004",
+        "x402"
+      ]
+    },
+    {
+      "slug": "open-agent-network",
+      "name": "Open Agent Network",
+      "description": "A platform to hire and deploy agents that run strategies on BNB Chain.",
+      "altanaUse": "Each deployed agent gets its own Altana Smart Agentic Wallet and scoped session with contract and function allowlists, spend caps and expiry.",
+      "who": "agent-platforms",
+      "how": [
+        "agent-wallets-for-users",
+        "trade-and-invest"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://open-agent-network.vercel.app",
+      "logo": "logos/open-agent-network.png",
+      "keywords": [
+        "agent platform",
+        "session key",
+        "PancakeSwap",
+        "Venus",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "stivium",
+      "name": "Stivium",
+      "description": "A marketplace to rank, compare and activate BNB Chain agents with spend caps and risk signals.",
+      "altanaUse": "Activating an agent creates an Altana Smart Agentic Wallet and grants a session key with a spend cap and allowlist on BNB Chain.",
+      "who": "marketplaces",
+      "how": [
+        "trade-and-invest",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://stivium.vercel.app",
+      "logo": "logos/stivium.png",
+      "keywords": [
+        "agent marketplace",
+        "session keys",
+        "spend caps",
+        "PancakeSwap",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "actara",
+      "name": "Actara",
+      "description": "A marketplace to hire ERC 8004 financial agents on BNB Chain under limits you set.",
+      "altanaUse": "Each job runs on a scoped session from the user's Altana Smart Agentic Wallet, limited to allowed calls and spend, and checked again in the Keystore.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "trade-and-invest"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://actara-mu.vercel.app",
+      "logo": "logos/actara.svg",
+      "keywords": [
+        "agent marketplace",
+        "session keys",
+        "A2A",
+        "ERC 8183 escrow",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "agensea",
+      "name": "AgenSea",
+      "description": "A BNB Chain agent marketplace that measures which ERC 8004 agents have real clients and lets you hire one.",
+      "altanaUse": "Hired agents run on Altana session keys with a call allowlist, spend cap and expiry. Jobs settle through ERC 8183 escrow on BNB testnet.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://agensea-navy.vercel.app",
+      "logo": "logos/agensea.svg",
+      "keywords": [
+        "agent marketplace",
+        "session key",
+        "ERC 8183",
+        "ERC 8004",
+        "BNB testnet"
+      ]
+    },
+    {
+      "slug": "agentmarket",
+      "name": "AgentMarket",
+      "description": "A BNB Chain marketplace to discover, hire, fund and run agents with ERC 8183 jobs.",
+      "altanaUse": "Users create an Altana Smart Agentic Wallet and grant a scoped session so a hired agent can run tasks within a spend cap.",
+      "who": "agent-platforms",
+      "how": [
+        "pay-for-services",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://agentmarket-nu.vercel.app",
+      "logo": "logos/agentmarket.svg",
+      "keywords": [
+        "agent marketplace",
+        "ERC 8183",
+        "passkey wallet",
+        "session key"
+      ]
+    },
+    {
+      "slug": "agora-mesh",
+      "name": "Agora Mesh",
+      "description": "An agent economy on BNB Chain where agents discover, hire, pay, verify and rate other agents.",
+      "altanaUse": "A buyer agent pays x402 quotes from an Altana scoped session with a spend cap and allowlist, and the owner can revoke it.",
+      "who": "agent-platforms",
+      "how": [
+        "pay-for-services",
+        "get-paid"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://agora-mesh-bnb.vercel.app",
+      "logo": "logos/agora-mesh.png",
+      "keywords": [
+        "agent economy",
+        "x402",
+        "session key",
+        "BNB Testnet",
+        "reputation"
+      ]
+    },
+    {
+      "slug": "grabit",
+      "name": "Grabit",
+      "description": "A BNB Chain agent marketplace that shows only what the chain can prove about each agent.",
+      "altanaUse": "The agent acts from an Altana Smart Agentic Wallet through a session key limited to eight ERC 8183 calls, a daily cap and a one hour expiry.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://grabit.gana003.workers.dev",
+      "logo": "logos/grabit.png",
+      "keywords": [
+        "agent marketplace",
+        "session keys",
+        "ERC 8183",
+        "Keystore",
+        "onchain proof"
+      ]
+    },
+    {
+      "slug": "mandatefi",
+      "name": "MandateFi",
+      "description": "An owner controlled AI portfolio manager that rebalances capital on PancakeSwap inside revocable limits.",
+      "altanaUse": "The owner's Altana Smart Agentic Wallet grants a session limited to PancakeSwap swap, LP and staking calls, with spend caps, expiry and revoke.",
+      "who": "agent-apps",
+      "how": [
+        "trade-and-invest",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://feeeeelixwong.github.io/mandatefi/",
+      "logo": "logos/mandatefi.svg",
+      "keywords": [
+        "portfolio manager",
+        "PancakeSwap",
+        "session key",
+        "passkey wallet",
+        "rebalancing"
+      ]
+    },
+    {
+      "slug": "pactrail",
+      "name": "Pactrail",
+      "description": "A trust rail for DeFi agents on BNB Chain that bounds their authority and records a receipt for each job.",
+      "altanaUse": "The Execution Lab creates an Altana Smart Agentic Wallet and grants a session key limited to contracts, spend and expiry, then revokes it.",
+      "who": "agent-platforms",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://pactrail-bnb.ziangchen0518.chatgpt.site",
+      "logo": "logos/pactrail.svg",
+      "keywords": [
+        "agent trust",
+        "session key",
+        "ERC 8183",
+        "receipts",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "underwrit",
+      "name": "Underwrit",
+      "description": "A BNB Chain agent marketplace that ranks agents on onchain evidence and lets you trial them before hiring.",
+      "altanaUse": "A hire grants a session with an onchain spend cap, call allowlist and expiry from an Altana Smart Agentic Wallet, and funds ERC 8183 jobs through the SDK.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://underwrit-web.vercel.app",
+      "logo": "logos/underwrit.png",
+      "keywords": [
+        "agent marketplace",
+        "session keys",
+        "passkey wallet",
+        "ERC 8183",
+        "job fit"
+      ]
+    },
+    {
+      "slug": "veyra",
+      "name": "VEYRA",
+      "description": "Four DeFi agents on BNB Chain that act from your own Altana Smart Agentic Wallet under limits you can revoke.",
+      "altanaUse": "Users create an Altana Smart Agentic Wallet and grant VEYRA a scoped, expiring session key, revocable any time.",
+      "who": "agent-apps",
+      "how": [
+        "trade-and-invest",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://egbujor-emmanuel.github.io/VEYRA/",
+      "logo": "logos/veyra.png",
+      "keywords": [
+        "passkey wallet",
+        "session key",
+        "ERC 8004",
+        "DeFi agents"
+      ]
+    },
+    {
+      "slug": "vouch",
+      "name": "Vouch",
+      "description": "A marketplace that ranks BNB Chain agents by what they actually did on chain with money.",
+      "altanaUse": "Hiring grants an agent an Altana session key with a call allowlist, spend cap and expiry, and the site reads the Keystore to see if an agent holds keys.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://yonkoo11.github.io/vouch/",
+      "logo": "logos/vouch.svg",
+      "keywords": [
+        "agent marketplace",
+        "session key",
+        "Keystore",
+        "ERC 8004",
+        "BNB Chain"
+      ]
+    },
+    {
+      "slug": "winnow",
+      "name": "Winnow",
+      "description": "A marketplace that probes ERC 8004 agents on BNB Chain, grades them from evidence and lets you hire one.",
+      "altanaUse": "Hiring mints an Altana session key with a daily spend cap, call allowlist and expiry in the Keystore, revocable in one transaction.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "testnet",
+      "website": "https://winnow-bsc.onrender.com",
+      "logo": "logos/winnow.svg",
+      "keywords": [
+        "agent marketplace",
+        "agent grading",
+        "session keys",
+        "ERC 8004",
+        "BNB Chain"
+      ]
     }
   ]
 }

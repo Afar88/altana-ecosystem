@@ -3,7 +3,7 @@
   "slug": "mandate",
   "name": "Mandate",
   "description": "A BNB Chain marketplace that checks every agent on chain before you pay.",
-  "altanaUse": "A leash puts a hired agent on an Altana session key in your own passkey wallet, capped per day and revoked in one step.",
+  "altanaUse": "A leash puts a hired agent on a session key in your own Altana Smart Agentic Wallet, capped per day and revoked in one step.",
   "who": "marketplaces",
   "how": [
     "trade-and-invest",

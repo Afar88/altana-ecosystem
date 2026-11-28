@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "hellofugu",
+  "name": "HelloFugu",
+  "description": "A marketplace for DeFi agents on BNB Chain where each agent runs inside a spending limit the chain enforces.",
+  "altanaUse": "Each agent holds an Altana session key limited to set contract functions, a daily cap and an expiry, and Fugu Keycheck reads key validity from the Keystore.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://hellofugu.xyz",
+  "app": "https://app.hellofugu.xyz",
+  "x": "hellofuguai",
+  "logo": "logos/hellofugu.png",
+  "keywords": [
+    "agent marketplace",
+    "session key",
+    "spending limit",
+    "ERC 8004",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: Lexirieru/fugugent:ai/fuguguardian/app/agent/src/altana.ts, ai/fuguguardian/app/agent/scripts/grant-session-guardian.ts, backend/src/routes/tools.ts (keycheck). Network: Keystore 0x6b8361C2 (BNB testnet) in backend/src/service/seed.ts and frontend sample.ts; viem bscTestnet and chainId 97 throughout.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

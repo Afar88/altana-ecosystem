@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "agentdb",
+  "name": "AgentDB",
+  "description": "A marketplace that indexes ERC 8004 agents on BNB Chain and lets you hire one through a checkout flow.",
+  "altanaUse": "Users create an Altana Smart Agentic Wallet in the app and pay for a hire through ERC 8183 escrow from it.",
+  "who": "marketplaces",
+  "how": [
+    "agent-wallets-for-users",
+    "pay-for-services"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://agent-db-three.vercel.app",
+  "logo": "logos/agentdb.png",
+  "keywords": [
+    "agent marketplace",
+    "ERC 8004",
+    "ERC 8183",
+    "passkey wallet",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: BGXM09/AgentDB:src/components/altana-wallet-provider.tsx (createPasskeyWallet, recoverFromPasskey chain 56, hireErc8183Agent). Network: Hire quote is chainId 56 with a confirm text saying it is a real payment; wallet recovers on 56. Testnet 97 also supported for faucet.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

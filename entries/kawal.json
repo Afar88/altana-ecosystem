@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "kawal",
+  "name": "Kawal",
+  "description": "A BNB Chain agent marketplace that calls every ERC 8004 agent itself before listing it, then lets you hire it.",
+  "altanaUse": "Each hired seat gets an Altana session key with its own allowlist, spend cap and expiry, registered in the Keystore on BNB mainnet and revocable.",
+  "who": "marketplaces",
+  "how": [
+    "agent-wallets-for-users",
+    "trade-and-invest"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://kawal-three.vercel.app",
+  "logo": "logos/kawal.png",
+  "keywords": [
+    "agent marketplace",
+    "session key",
+    "Keystore",
+    "ERC 8004",
+    "x402"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: PugarHuda/kawal:lib/altana.ts (grantMandate, createClient BNB), lib/sessions.ts; https://kawal-three.vercel.app/mandate. Network: Mandate page: chain 56, session keys registered in the Altana KeyStore (11 granted, 0 live at fetch); lib/altana.ts maps BSC_MAINNET to BNB",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

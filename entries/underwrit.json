@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "underwrit",
+  "name": "Underwrit",
+  "description": "A BNB Chain agent marketplace that ranks agents on onchain evidence and lets you trial them before hiring.",
+  "altanaUse": "A hire grants a session with an onchain spend cap, call allowlist and expiry from an Altana Smart Agentic Wallet, and funds ERC 8183 jobs through the SDK.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://underwrit-web.vercel.app",
+  "logo": "logos/underwrit.png",
+  "keywords": [
+    "agent marketplace",
+    "session keys",
+    "passkey wallet",
+    "ERC 8183",
+    "job fit"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: angelraph/Underwrit:apps/web/app/lib/altana.ts; apps/web/app/lib/altanaHire.ts; apps/web/app/api/sessions/route.ts. Network: createClient({ chains: [BNB_TESTNET] }); comment says hires run on BSC Testnet",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

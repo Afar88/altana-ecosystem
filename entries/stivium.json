@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "stivium",
+  "name": "Stivium",
+  "description": "A marketplace to rank, compare and activate BNB Chain agents with spend caps and risk signals.",
+  "altanaUse": "Activating an agent creates an Altana Smart Agentic Wallet and grants a session key with a spend cap and allowlist on BNB Chain.",
+  "who": "marketplaces",
+  "how": [
+    "trade-and-invest",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://stivium.vercel.app",
+  "logo": "logos/stivium.png",
+  "keywords": [
+    "agent marketplace",
+    "session keys",
+    "spend caps",
+    "PancakeSwap",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: wadezigh96/STIVIUM:altana-wire.js (createClient chains [BNB], createPasskeyWallet, grantSession). Network: altana-wire.js: 'REAL BNB Smart Chain Mainnet flow only (chain 56)', CHAIN_ID = 56, client = createClient({ chains: [sdk.BNB] })",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

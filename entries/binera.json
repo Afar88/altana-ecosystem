@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "binera",
+  "name": "Binera",
+  "description": "A marketplace to discover, compare and hire BNB Chain agents, with registry data and onchain job evidence.",
+  "altanaUse": "Hires run on a short Altana session with a fee cap and permitted calls, and the app reads ERC 8183 job data through the SDK.",
+  "who": "agent-platforms",
+  "how": [
+    "pay-for-services"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://binera.xyz",
+  "logo": "logos/binera.png",
+  "keywords": [
+    "agent marketplace",
+    "session key",
+    "ERC 8183",
+    "ERC 8004"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: nrlartt/binera:src/lib/permissions.ts (SessionPermissions), src/lib/quote.ts (erc8183Addresses), submission/evidence/altana-permission-2026-09-09.json, https://binera.xyz/. Network: src/lib/server/chain.ts uses viem bsc with BNB from the SDK; evidence file keystore 0x6572427ed530BadcF7375Cf9A4709D8d2b0E7E0a",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}
