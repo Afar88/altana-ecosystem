@@ -397,6 +397,32 @@
       ]
     },
     {
+      "slug": "smartsentinels",
+      "name": "SmartSentinels",
+      "description": "A hub on BNB Chain where you hire agents for DeFi and smart contract security jobs, and build your own.",
+      "altanaUse": "Hiring an agent sets up the buyer's Altana Smart Agentic Wallet by passkey and grants a session with a daily BNB cap, limited to PancakeSwap routers.",
+      "who": "marketplaces",
+      "how": [
+        "pay-for-services",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "bnb-chain"
+      ],
+      "status": "mainnet",
+      "website": "https://www.smartsentinels.net",
+      "x": "SmartSentinels_",
+      "logo": "logos/smartsentinels.svg",
+      "keywords": [
+        "agent marketplace",
+        "session keys",
+        "passkey",
+        "ERC 8183",
+        "ERC 8004",
+        "BNB Chain"
+      ]
+    },
+    {
       "slug": "hellofugu",
       "name": "HelloFugu",
       "description": "A marketplace for DeFi agents on BNB Chain where each agent runs inside a spending limit the chain enforces.",
