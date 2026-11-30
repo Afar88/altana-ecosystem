@@ -114,6 +114,7 @@ describe("validateEntry", () => {
     ["address must be an address", (e) => (e.verification.proofs[1].address = "lumen.eth"), "verification.proofs[1].address", "40 hex characters"],
     ["appCode has a format", (e) => (e.verification.proofs[0].appCode = "Lumen-Labs"), "verification.proofs[0].appCode", "lowercase letters, digits and underscores"],
     ["appCode may not be altana", (e) => (e.verification.proofs[0].appCode = "altana"), "verification.proofs[0].appCode", "your own app code"],
+    ["appCode may not be altana_mcp", (e) => (e.verification.proofs[0].appCode = "altana_mcp"), "verification.proofs[0].appCode", "ALTANA_APP_CODE"],
     ["vouchedBy must be a maintainer", (e) => (e.verification.vouchedBy = "someone"), "verification.vouchedBy", "not an Altana maintainer"],
     ["featured is for maintainers", (e) => (e.featured = true), "featured", "Only the Altana team"],
     ["caseStudy is for maintainers", (e) => (e.caseStudy = "https://lumen.example/story"), "caseStudy", "Only the Altana team"],
