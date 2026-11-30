@@ -86,8 +86,22 @@ export const PROOF_FIELDS = Object.freeze({
   wallet: ["type", "chain", "network", "address"],
 });
 
-/** The code every SDK transaction carries, so it can not stand for one team. */
-const SHARED_APP_CODE = "altana";
+/**
+ * Codes Altana sends for everyone, so none of them can stand for one team:
+ * `altana` is on every SDK transaction, and `altana_mcp` on every transaction
+ * sent through the Altana MCP server.
+ */
+const SHARED_APP_CODES = Object.freeze({
+  altana: {
+    message: "is the code every Altana transaction carries.",
+    fix: "Use your own app code, the appCode you pass to createClient.",
+  },
+  altana_mcp: {
+    message: "is the code the Altana MCP server sends for every agent that uses it.",
+    fix: "Use your own app code. On the MCP server, set ALTANA_APP_CODE to add it.",
+  },
+});
+const isSharedAppCode = (value) => Object.hasOwn(SHARED_APP_CODES, value);
 
 const ids = (list) => (Array.isArray(list) ? list.map((item) => item.id) : []);
 const listOf = (values) => values.map((v) => code(v)).join(", ");
@@ -413,7 +427,7 @@ export function validateEntry({ entry, file, taxonomy, others = [], author = nul
   const proofs = Array.isArray(v?.proofs) ? v.proofs : [];
   proofs.forEach((proof, i) => {
     if (!isPlainObject(proof)) return;
-    if (proof.type === "attribution" && typeof proof.appCode === "string" && proof.appCode !== SHARED_APP_CODE) {
+    if (proof.type === "attribution" && typeof proof.appCode === "string" && !isSharedAppCode(proof.appCode)) {
       const owner = rest.find((other) => otherProofs(other.entry).some((p) => p?.type === "attribution" && p.appCode === proof.appCode));
       if (owner) {
         add(
@@ -540,8 +554,9 @@ function validateVerification({ v, add, taxonomy, maintainers, author, vouchedBy
     if (proof.type === "attribution") {
       if (proof.appCode !== undefined && (typeof proof.appCode !== "string" || !APP_CODE_PATTERN.test(proof.appCode))) {
         add(`${at}.appCode`, `${code(proof.appCode)} is not a valid app code.`, "Use the appCode you pass to createClient: up to 32 lowercase letters, digits and underscores.");
-      } else if (proof.appCode === SHARED_APP_CODE) {
-        add(`${at}.appCode`, `${code(SHARED_APP_CODE)} is the code every Altana transaction carries.`, "Use your own app code, the appCode you pass to createClient.");
+      } else if (isSharedAppCode(proof.appCode)) {
+        const shared = SHARED_APP_CODES[proof.appCode];
+        add(`${at}.appCode`, `${code(proof.appCode)} ${shared.message}`, shared.fix);
       }
       if (proof.tx !== undefined && (typeof proof.tx !== "string" || !TX_PATTERN.test(proof.tx))) {
         add(`${at}.tx`, `${code(proof.tx)} is not a transaction hash.`, `Use the full hash: ${code("0x")} and 64 hex characters.`);
