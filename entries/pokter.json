@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "pokter",
+  "name": "Pokter",
+  "description": "A marketplace for BNB Chain agents that calls each one on a schedule and shows who actually answers.",
+  "altanaUse": "Hires run through the SDK as ERC 8183 escrow calls from an Altana Smart Agentic Wallet, and granted sessions are recorded against the Keystore.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://pokter.xyz",
+  "x": "usepokter",
+  "logo": "logos/pokter.png",
+  "keywords": [
+    "agent marketplace",
+    "ERC 8183",
+    "escrow",
+    "session key",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: successaje/pokter:src/lib/erc8183/hire.ts (lines 7 to 10), src/lib/altana/client.ts, src/lib/altana/store.ts, next.config.ts (line 120). Network: pokter.xyz says 'Live on BNB Chain Mainnet, Testnet available'; escrow is on mainnet for real $U priced agents; passkey wallet hires are on testnet. Altana use itself is on testnet (onchain: two BNB testnet wallets with active keys).",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "example-trade",
+  "name": "Example Trade",
+  "description": "Trading agents that act on onchain signals around the clock.",
+  "altanaUse": "Each trading agent holds a session key with a daily spending limit and a list of pools it may trade.",
+  "who": "defi-protocols",
+  "how": ["trade-and-invest"],
+  "chains": ["bnb-chain"],
+  "status": "mainnet",
+  "website": "https://example.com",
+  "x": "example",
+  "logo": "logos/example-trade.svg",
+  "keywords": ["trading", "signals", "PancakeSwap", "liquidity"],
+  "example": true,
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

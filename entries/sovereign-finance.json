@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "sovereign-finance",
+  "name": "Sovereign Finance",
+  "description": "A Hermes Agent plugin that lets your agent provide liquidity on PancakeSwap and Uniswap.",
+  "altanaUse": "Your agent gets an Altana Smart Agentic Wallet: your passkey is the admin key, and the agent's session key only does what you approved.",
+  "who": "agent-apps",
+  "how": [
+    "trade-and-invest",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain",
+    "ethereum"
+  ],
+  "status": "mainnet",
+  "website": "https://hermes-agent.nousresearch.com/marketplace/sovereign-finance",
+  "docs": "https://github.com/gabonaut/hermes-sovereign-finance",
+  "logo": "logos/sovereign-finance.svg",
+  "cover": "covers/sovereign-finance.png",
+  "keywords": [
+    "Hermes Agent",
+    "Nous Research",
+    "plugin",
+    "PancakeSwap",
+    "Uniswap",
+    "liquidity",
+    "passkey"
+  ],
+  "featured": true,
+  "featuredOrder": 3,
+  "caseStudy": "https://altana.network/blog/agentic-finance-with-hermes-agent",
+  "notes": "Vouched for by the Altana team. Cover: the plugin's own image in the Hermes marketplace. Logo: the Altana icon, since Altana makes the plugin.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "agripinaa",
+  "name": "Agripinaa",
+  "description": "A marketplace to hire ERC 8004 agents on BNB Chain for yield, liquidity and risk, with onchain proof of each run.",
+  "altanaUse": "Users grant each agent a scoped session key, and the agents execute funding and strategy calls through it and serve x402 paid calls.",
+  "who": "marketplaces",
+  "how": [
+    "trade-and-invest",
+    "pay-for-services"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://agripinaa.vercel.app",
+  "logo": "logos/agripinaa.png",
+  "keywords": [
+    "agent marketplace",
+    "session keys",
+    "x402",
+    "yield agents",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: san-npm/agripinaa:apps/web/src/lib/altana.ts (createClient BNB, BNB_TESTNET, defaultChainId 56), apps/web/src/lib/managed.ts, apps/agents/src/executor.ts, apps/agents/src/x402-server.ts. Network: altana.ts and executor.ts: defaultChainId: 56; docs/sponsor-evidence.md cites a BscScan key registration on Keystore 0x6572427E…",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

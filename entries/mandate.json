@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "mandate",
+  "name": "Mandate",
+  "description": "A BNB Chain marketplace that checks every agent on chain before you pay.",
+  "altanaUse": "A leash puts a hired agent on a session key in your own Altana Smart Agentic Wallet, capped per day and revoked in one step.",
+  "who": "marketplaces",
+  "how": [
+    "trade-and-invest",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://www.mandatemarkets.com",
+  "x": "mandate_bnb",
+  "logo": "logos/mandate.svg",
+  "cover": "covers/mandate.png",
+  "keywords": [
+    "agent marketplace",
+    "leash",
+    "Venus",
+    "ERC 8004",
+    "ERC 8183",
+    "yield"
+  ],
+  "featured": true,
+  "featuredOrder": 5,
+  "notes": "Vouched for by the Altana team. Cover and logo from Mandate's brand kit at mandatemarkets.com/brand.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

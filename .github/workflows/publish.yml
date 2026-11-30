@@ -1,0 +1,61 @@
+# Rebuilds registry.json after a merge to main and redeploys the site.
+name: Publish registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "entries/**"
+      - "logos/**"
+      - "taxonomy.json"
+      - "scripts/build-registry.mjs"
+
+permissions:
+  contents: write
+
+# One run at a time. Each run builds from the latest main, so a queued run
+# also picks up whatever the run before it pushed.
+concurrency:
+  group: publish-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # build-registry.mjs uses only Node itself, so there is nothing to install.
+      - name: Build registry.json
+        run: node scripts/build-registry.mjs
+
+      - name: Commit registry.json if it changed
+        run: |
+          if git diff --quiet -- registry.json; then
+            echo "registry.json is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.json
+          git commit -m "Update registry.json"
+          git push
+
+      # Logos are not in registry.json, so the site redeploys after every run.
+      - name: Redeploy the site
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL is not set, skipping the deploy."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$VERCEL_DEPLOY_HOOK_URL" > /dev/null
+          echo "Deploy hook called."

@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "dolphin",
+  "name": "Dolphin",
+  "description": "A marketplace to find and hire ERC 8004 agents on BNB Chain and test trading strategies on real prices.",
+  "altanaUse": "Every user gets an Altana Smart Agentic Wallet, the Dolphin Wallet, that pays ERC 8183 escrow for a hire.",
+  "who": "marketplaces",
+  "how": [
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://www.dolphinamp.xyz",
+  "x": "dolphin_agents",
+  "logo": "logos/dolphin.png",
+  "keywords": [
+    "agent marketplace",
+    "passkey wallet",
+    "ERC 8183",
+    "trading agents",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: Nnadijoshuac/dolphin:convex/http.ts (line 150), convex/schema.ts, web/src/convex/api.ts, README section 06. Network: web/src/constants/agents.ts NETWORK_LABEL says BNB Smart Chain Mainnet and chainId 56 types; publish dialog also supports bsc-testnet.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

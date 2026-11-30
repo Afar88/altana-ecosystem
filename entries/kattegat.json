@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "kattegat",
+  "name": "KATTEGAT",
+  "description": "A marketplace to discover BNB Chain agents and hire one with scoped, revocable authority held by your passkey.",
+  "altanaUse": "A hire is an Altana session key granted by your passkey, with a spend ceiling, contract allowlist and expiry, read back from the Keystore.",
+  "who": "marketplaces",
+  "how": [
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://kattegat.xyz",
+  "logo": "logos/kattegat.svg",
+  "keywords": [
+    "agent marketplace",
+    "session key",
+    "passkey",
+    "Keystore",
+    "ERC 8004"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: piyushmali/KATTEGAT-FE:src/lib/web3/agent-authority.ts (createClient, signerFromPasskey); KATTEGAT-BE:src/integrations/altana/keystore.ts. Network: Live site says Hiring settles on BNB Smart Chain Testnet, chain 97, test network; backend ALTANA_NETWORK defaults to bnb-testnet; mainnet switch is config only",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

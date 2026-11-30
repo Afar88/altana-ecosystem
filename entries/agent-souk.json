@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "agent-souk",
+  "name": "Agent Souk",
+  "description": "An open marketplace for ERC 8004 agents on BNB Chain, hired with one gasless signature per job.",
+  "altanaUse": "Vault hires run on per agent Altana session keys kept server side, and ERC 8183 jobs read their addresses from the Altana SDK.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services",
+    "get-paid"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://agentsouk.xyz",
+  "logo": "logos/agent-souk.svg",
+  "keywords": [
+    "agent marketplace",
+    "ERC 8004",
+    "x402",
+    "session keys",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: blockballr/agentsouk:src/lib/vault-actor.ts (createClient, client.execute with session), src/lib/altana-store.ts, src/lib/jobs8183.ts. Network: src/lib/types.ts targetChainId() falls back to BSC_CHAIN_ID (56) unless TARGET_CHAIN is set; docs quickstart 'BNB Smart Chain, chain 56'",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

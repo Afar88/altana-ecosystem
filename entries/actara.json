@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "actara",
+  "name": "Actara",
+  "description": "A marketplace to hire ERC 8004 financial agents on BNB Chain under limits you set.",
+  "altanaUse": "Each job runs on a scoped session from the user's Altana Smart Agentic Wallet, limited to allowed calls and spend, and checked again in the Keystore.",
+  "who": "marketplaces",
+  "how": [
+    "pay-for-services",
+    "trade-and-invest"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "testnet",
+  "website": "https://actara-mu.vercel.app",
+  "logo": "logos/actara.svg",
+  "keywords": [
+    "agent marketplace",
+    "session keys",
+    "A2A",
+    "ERC 8183 escrow",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: velkang/actara:src/lib/user-vault.ts (SDK grantSession types), src/services/altana.ts (isValidKey), src/core/testnet.ts, src/services/a2a.ts. Network: src/core/testnet.ts BSC_TESTNET_CHAIN_ID = 97, BNB_TESTNET in services/altana.ts",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "altana-ecosystem",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The registry of teams building with Altana, shown on altana.network/ecosystem.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-registry.mjs",
+    "check": "node scripts/check-entry.mjs",
+    "validate": "node scripts/validate-all.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
+    "viem": "^2.21.0"
+  }
+}

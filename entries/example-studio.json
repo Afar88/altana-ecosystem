@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "example-studio",
+  "name": "Example Studio",
+  "description": "A studio where anyone can launch an agent in a few clicks.",
+  "altanaUse": "Every agent launched in the studio gets its own Smart Agentic Wallet through the Altana SDK.",
+  "who": "agent-platforms",
+  "how": ["agent-wallets-for-users"],
+  "chains": ["celo"],
+  "status": "testnet",
+  "website": "https://example.com",
+  "docs": "https://example.com/docs",
+  "logo": "logos/example-studio.svg",
+  "keywords": ["SDK", "launchpad", "no code"],
+  "example": true,
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

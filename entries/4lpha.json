@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "4lpha",
+  "name": "4lpha",
+  "description": "A marketplace to hire DeFi agents for grid trading, liquidity, lending and tokenized stocks on BNB Chain.",
+  "altanaUse": "The Altana Smart Agentic Wallet is the wallet option for every agent: your passkey stays the owner, and each hired agent gets a session key with onchain limits.",
+  "who": "marketplaces",
+  "how": [
+    "trade-and-invest",
+    "agent-wallets-for-users"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://4lpha.tech",
+  "x": "4lpha_agent",
+  "docs": "https://docs.4lpha.tech",
+  "logo": "logos/4lpha.png",
+  "cover": "covers/4lpha.png",
+  "keywords": [
+    "agent marketplace",
+    "grid trading",
+    "liquidity",
+    "lending",
+    "tokenized stocks",
+    "DCA"
+  ],
+  "featured": true,
+  "featuredOrder": 6,
+  "notes": "Vouched for by the Altana team. Cover: 4lpha.tech's share image. Logo: its X profile picture, as it publishes no SVG.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}

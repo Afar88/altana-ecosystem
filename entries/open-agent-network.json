@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "open-agent-network",
+  "name": "Open Agent Network",
+  "description": "A platform to hire and deploy agents that run strategies on BNB Chain.",
+  "altanaUse": "Each deployed agent gets its own Altana Smart Agentic Wallet and scoped session with contract and function allowlists, spend caps and expiry.",
+  "who": "agent-platforms",
+  "how": [
+    "agent-wallets-for-users",
+    "trade-and-invest"
+  ],
+  "chains": [
+    "bnb-chain"
+  ],
+  "status": "mainnet",
+  "website": "https://open-agent-network.vercel.app",
+  "logo": "logos/open-agent-network.png",
+  "keywords": [
+    "agent platform",
+    "session key",
+    "PancakeSwap",
+    "Venus",
+    "BNB Chain"
+  ],
+  "notes": "Vouched for by the Altana team. Build the Era hackathon team. Proof: Kingblord/open-agent-network:apps/web/lib/altana-signer.ts, apps/web/lib/altana/adapter.ts, apps/web/inngest/reconcile.ts. Network: Scripts use bsc chain with bsc-dataseed RPC and network 'bnb-mainnet'; no testnet default found.",
+  "verification": {
+    "vouchedBy": "gabonaut"
+  }
+}
