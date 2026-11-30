@@ -31,7 +31,7 @@ GitHub only says that an organization verified a domain, not which one, so with 
 
 Add at least one proof to `verification.proofs`, on the chains you use. Altana serves BNB Chain, Ethereum and Celo, each on mainnet and testnet.
 
-- **Attribution tag.** Give the Altana SDK (1.2.0 or later) your app code: `createClient({ chains: [BNB], appCode: "lumen_labs" })`. Every transaction it sends then carries the public tag `altana,lumen_labs` (ERC 8021). Add one proof per chain, each with the hash of one successful transaction on that chain. The app code is lowercase letters, digits and underscores, up to 32 characters, and no other listing may use it.
+- **Attribution tag.** Give the Altana SDK (1.2.0 or later) your app code: `createClient({ chains: [BNB], appCode: "lumen_labs" })`. Every transaction it sends then carries the public tag `altana,lumen_labs` (ERC 8021). Add one proof per chain, each with the hash of one successful transaction on that chain. The app code is lowercase letters, digits and underscores, up to 32 characters, and no other listing may use it. It can't be `altana` or `altana_mcp`, the codes Altana sends for everyone. On the Altana MCP server, set `ALTANA_APP_CODE` to add your own.
 - **Smart Agentic Wallet.** The address of a Smart Agentic Wallet with at least one active key in the Keystore on that chain and network.
 
 No onchain proof yet? [Contact the Altana team](https://altana.network/ecosystem#contact). It can vouch for teams it knows.
