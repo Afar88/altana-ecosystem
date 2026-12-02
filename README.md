@@ -118,7 +118,7 @@ A made up team, Lumen Labs, proving its domain with a DNS record and its use of 
 | `app`, `docs` | no | Links starting with `https://`. |
 | `x` | no | Your X handle without the @. |
 | `keywords` | no | Up to 10 words or short phrases, 2 to 32 characters each. |
-| `notes` | no | Anything for the reviewers, up to 1000 characters. Never published. |
+| `notes` | no | Anything for the reviewers, up to 1000 characters. Not shown on the site, but anyone can read it in this repository. |
 | `verification.github` | yes | The GitHub username that opens the pull request. |
 | `verification.domain` | yes | `dns`, `file` or `github-org`. |
 | `verification.githubOrg` | with `github-org` | Your GitHub organization's name. |
@@ -126,7 +126,7 @@ A made up team, Lumen Labs, proving its domain with a DNS record and its use of 
 
 Nothing fits for `who` or `how`? Pick `other` and say what in `whoOther` or `howOther`, with letters, digits, spaces and & , . ' + / ( ) only. Those words show on your listing as written, and the Altana team reviews them: it may add a choice that fits.
 
-`description` and `altanaUse` are shown as written, so keep them plain: no em or en dashes, and no hyphen joining two words (write `onchain`, not `on-chain`). Only public fields reach the site; `verification` and `notes` stay in this repository.
+`description` and `altanaUse` are shown as written, so keep them plain: no em or en dashes, and no hyphen joining two words (write `onchain`, not `on-chain`). Only public fields reach the site. `verification` and `notes` stay in this repository, where anyone can read them, so leave out anything private.
 
 ## Run the checks yourself
 
@@ -187,9 +187,6 @@ The maintainers are listed in `taxonomy.json` under `maintainers`: `gabonaut` an
 
 The mentions live in the workflow, so only people named there are notified. The bot sends only the team's name, with any @ removed, and the link to the pull request. Name people in the workflow, never agents. Without the two secrets, the checks run as before and skip the message.
 
-**When the repository goes public,** turn on branch protection or a ruleset for `main` that requires a pull request with one approval and a code owner review, and requires the CI check and the `altana-ecosystem/listing` status. `.github/CODEOWNERS` names both maintainers for everything except `entries/` and `logos/`, so a new listing does not ask you both for a review before its checks pass. Only approvals from people with write access count, so the approval on a listing comes from the Altana team. The organization may not offer protection on private repositories on its plan, so do this when the repository goes public. Two things to confirm when you do:
-
-- The Publish registry workflow pushes `registry.json` to `main` itself. A rule that requires pull requests on `main` refuses that push unless GitHub Actions may bypass it.
-- Check listing posts its result as the commit status `altana-ecosystem/listing` on the pull request's latest commit. Require that status for team listings. It only runs when `entries/` or `logos/` change, so a promotion from `staging` that touches neither never gets it: either leave it out of the rule for those, or merge them as an admin.
+**Branch rules.** A ruleset stops anyone from force pushing to or deleting `main` and `staging`. Only maintainers can merge, so every listing still goes through one of you. The ruleset doesn't require pull requests or checks on `main`, because Publish registry pushes `registry.json` there itself.
 
 **How the bot stays safe.** Check listing runs with a token that can write to this repository, so it never runs code from a pull request. It checks out the base branch, installs from the base branch's lockfile, and reads the pull request's files through the GitHub API as data only.
