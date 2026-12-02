@@ -159,7 +159,7 @@
       "type": "boolean"
     },
     "notes": {
-      "description": "For reviewers. Never published.",
+      "description": "For reviewers. Not shown on the site, but public in this repository.",
       "type": "string",
       "maxLength": 1000
     },
