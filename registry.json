@@ -565,6 +565,34 @@
       ]
     },
     {
+      "slug": "albashi",
+      "name": "Albashi",
+      "description": "A payroll agent that pays freelancers in naira (cNGN) on Celo, and can pay only the payslip the owner signed.",
+      "altanaUse": "The agent acts from the owner's Smart Agentic Wallet under a session key that may call only the payroll contract, with a fee cap, an expiry and a one tx revoke.",
+      "who": "agent-apps",
+      "how": [
+        "pay-for-services"
+      ],
+      "chains": [
+        "celo"
+      ],
+      "status": "mainnet",
+      "website": "https://albashi.vercel.app",
+      "app": "https://albashi.vercel.app/desk",
+      "docs": "https://github.com/emmanuelist/albashi",
+      "logo": "logos/albashi.svg",
+      "keywords": [
+        "payroll",
+        "freelancers",
+        "naira",
+        "cNGN",
+        "Nigeria",
+        "Textile FX",
+        "session keys",
+        "stablecoin payouts"
+      ]
+    },
+    {
       "slug": "caprail",
       "name": "CapRail",
       "description": "Noncustodial guardrailed DCA, trailing dip buy, and take profit on Celo using Altana session keys.",
