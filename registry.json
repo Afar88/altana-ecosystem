@@ -565,6 +565,36 @@
       ]
     },
     {
+      "slug": "caprail",
+      "name": "CapRail",
+      "description": "Noncustodial guardrailed DCA, trailing dip buy, and take profit on Celo using Altana session keys.",
+      "altanaUse": "Autonomous agents swap USDC and CELO on Uniswap V3 using selector locked Altana EIP 7702 session keys with daily spend caps and instant revoke.",
+      "who": "agent-apps",
+      "how": [
+        "trade-and-invest",
+        "agent-wallets-for-users"
+      ],
+      "chains": [
+        "celo"
+      ],
+      "status": "mainnet",
+      "website": "https://caprail.vercel.app",
+      "app": "https://caprail.vercel.app/#app",
+      "x": "groziez",
+      "docs": "https://github.com/takaolovely/caprail#readme",
+      "logo": "logos/caprail.svg",
+      "keywords": [
+        "DCA",
+        "trailing dip buy",
+        "trailing take profit",
+        "Celo",
+        "Uniswap V3",
+        "EIP 7702",
+        "session keys",
+        "ERC 8004"
+      ]
+    },
+    {
       "slug": "deck",
       "name": "Deck",
       "description": "A marketplace to find, compare and hire ERC 8004 agents on BNB Chain, with each hire paid through escrow.",
