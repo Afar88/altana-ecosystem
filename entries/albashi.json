@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/entry.schema.json",
+  "slug": "albashi",
+  "name": "Albashi",
+  "description": "A payroll agent that pays freelancers in naira (cNGN) on Celo, and can pay only the payslip the owner signed.",
+  "altanaUse": "The agent acts from the owner's Smart Agentic Wallet under a session key that may call only the payroll contract, with a fee cap, an expiry and a one tx revoke.",
+  "who": "agent-apps",
+  "how": [
+    "pay-for-services"
+  ],
+  "chains": [
+    "celo"
+  ],
+  "status": "mainnet",
+  "website": "https://albashi.vercel.app",
+  "app": "https://albashi.vercel.app/desk",
+  "docs": "https://github.com/emmanuelist/albashi",
+  "logo": "logos/albashi.svg",
+  "keywords": [
+    "payroll",
+    "freelancers",
+    "naira",
+    "cNGN",
+    "Nigeria",
+    "Textile FX",
+    "session keys",
+    "stablecoin payouts"
+  ],
+  "notes": "Entry in Celo's Agents Open for Business hackathon. The proof wallet is the agency owner's Smart Agentic Wallet; its active key is the agent's session, allowed only PayRun.run on 0xfa8d963525d5F28427B897A0C761C744A43e59Af. Pay runs it signed carry the tag altana,celo_3f5cac8c49f6 inside the relayed intent. Not audited.",
+  "verification": {
+    "github": "emmanuelist",
+    "domain": "file",
+    "proofs": [
+      {
+        "type": "wallet",
+        "chain": "celo",
+        "network": "mainnet",
+        "address": "0x0EcaaFc1Bd6f7033d6eb038d8Cbc8a55f900D4B1"
+      }
+    ]
+  }
+}
