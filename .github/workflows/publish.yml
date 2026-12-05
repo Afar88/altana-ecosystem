@@ -22,7 +22,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,6 +47,13 @@ jobs:
           git add registry.json
           git commit -m "Update registry.json"
           git push
+
+      # The site build reads this repo through raw.githubusercontent.com, which
+      # caches each file for 5 minutes (max-age=300). Deploying straight away
+      # can build from the copy before this push: the Albashi listing missed
+      # the site that way on 2026-12-04. Wait for the cache to expire first.
+      - name: Wait for the raw.githubusercontent.com cache
+        run: sleep 310
 
       # Logos are not in registry.json, so the site redeploys after every run.
       - name: Redeploy the site
